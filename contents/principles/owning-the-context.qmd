@@ -1,13 +1,78 @@
-# Dependency Inversion → Owning the Context
+# Dependency Inversion → Owning the Context {#sec-owning-the-context}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+This is the book's central chapter. The principle it transposes sits at the heart
+of the old era's architectural canon: **high-level policy must not depend on
+low-level detail; both depend on abstractions, and the arrows point toward what is
+stable** [@martin2017]. Business rules do not import the database driver. The
+database driver conforms to an interface the business rules define. Stability at
+the center, volatility at the edges, dependencies pointing inward.
 
-**Covers:** The central chapter. Stable policy = your thought: conventions, taste,
-vocabulary, invariants. Volatile detail = the harness of the month. Arrows point
-inward: the canonical home is harness-neutral, each harness gets only an adapter.
-When a harness dies you lose an adapter, not your accumulated self.
+Now ask the transposing question: in the semantic stack, what is the stable
+policy, and what is the volatile detail?
 
-**Purpose:** the book's thesis stated at full strength — why context authorship is
-an *asset* you own, not configuration you rent.
+The stable thing is *you* — the accumulated substance of how you work:
+conventions, taste, vocabulary, invariants, the way you name things, what you
+consider done. This is the context you have authored over years, and it changes
+slowly, on your schedule, for your reasons.
+
+The volatile thing is the harness (@sec-harness). Formats, registries, config
+schemas, the harness itself — all of it churns on a vendor's schedule, for a
+vendor's reasons.
+
+The unprincipled default couples them: conventions written directly into one
+harness's config format, at that harness's expected paths, in that harness's
+dialect. It works perfectly — until the harness changes, or a second harness
+arrives, or a better one replaces it. Then the engineer discovers their
+accumulated thought is *trapped in the detail*: the arrows point outward, policy
+depending on volatility. In the old vocabulary this is vendor lock-in — of one's
+own mind.
+
+## The inversion
+
+The transposed principle: **your context lives in a canonical, harness-neutral
+home that you govern; each harness receives only a thin adapter.**
+
+```{mermaid}
+%%| fig-cap: "Owning the context: adapters point inward. Harnesses come and go; the canon persists."
+%%| label: fig-dip
+flowchart TD
+  subgraph CANON["Canonical home — yours, harness-neutral"]
+    I["Instructions · conventions · taste"]
+    K["Skills · procedures"]
+    D["Design docs · decision records"]
+  end
+  A1["Adapter: symlinks /<br/>built files for Harness A"] --> CANON
+  A2["Adapter: symlinks /<br/>built files for Harness B"] --> CANON
+  H1["Harness A"] -.reads.-> A1
+  H2["Harness B"] -.reads.-> A2
+```
+
+The adapter is deliberately thin: a set of symlinks from the paths a harness
+expects into the governed repository; a build step compiling canonical sources
+into each harness's dialect; an injection hook. Thin enough to rewrite in an
+afternoon — because that is exactly what happens when a harness changes. The
+canon does not move. When a harness dies, you lose an adapter, not your
+accumulated self.
+
+Note how this chapter composes with the last: SSOT (@sec-ssot) says context has
+*one home*; dependency inversion says *whose* home it is and which way the arrows
+point. One home, owned by you, adapters pointing in — together they are the
+mechanical definition of ownership.
+
+## Asset, not configuration
+
+The deeper claim is economic. Treated as configuration, context is a cost — setup
+performed per tool, written off when the tool changes. Treated as an owned asset,
+it compounds (@sec-feedback-loop): every session's distilled residue lands in the
+canon and is immediately available to *every* harness through its adapter, and to
+every future harness not yet invented, for the price of one more adapter.
+
+The test of ownership is portability under stress. Imagine your harness announces
+end-of-life tomorrow. If the answer to "what do you lose?" is a week of
+re-adapting, you own your context. If it is years of accumulated convention, you
+were renting — and the landlord just sold the building.
+
+Two questions remain open. What deserves to *enter* the canon at all is the
+selection problem of the next chapter (@sec-decisions). And ownership implies
+maintenance — an asset ages, and pruning it is the closing discipline of this
+part (@sec-aging-gradients).

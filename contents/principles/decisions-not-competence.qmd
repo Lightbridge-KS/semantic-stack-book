@@ -1,14 +1,71 @@
-# DRY → Decisions, Not Competence
+# DRY → Decisions, Not Competence {#sec-decisions}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+"Don't repeat yourself" was never about typing less. Its authors defined it as a
+knowledge principle: every piece of knowledge should have one authoritative
+representation [@hunt1999]. Repetition is dangerous because copies drift and
+because every copy is a maintenance liability wearing a disguise.
 
-**Covers:** The selection criterion for every token of context: never restate what
-the model already knows or will know next year. The Bitter Lesson applied to context
-engineering — competence-context gets steamrolled by the next model generation;
-decision-context (your conventions, your domain, your accounts) can never be
-pretrained away.
+The transposition begins with an observation from @sec-model: the weights are the
+ultimate upstream. The model arrives already containing most recorded technical
+knowledge and — more importantly — most technical *competence*: how to write
+idiomatic code, structure a project, debug a failure. Any context that restates
+what the weights already hold is repetition in the DRY sense, with both classic
+liabilities. It drifts — the model's competence improves every generation while
+your written copy stands still. And it costs — not merely tokens, but diluted
+attention (@sec-semantic-context), paid on every session that loads it.
 
-**Purpose:** the economic argument for what deserves attention. This is the filter
-the reader applies before writing any context at all.
+## The Bitter Lesson, applied to context
+
+Sutton's *Bitter Lesson* observed that in AI research, hand-encoded human
+knowledge keeps losing to general methods that scale with computation — decades
+of carefully crafted features steamrolled by the next generation of learned ones
+[@sutton2019]. Context authorship faces the same lesson at personal scale.
+
+Sort everything you might write into context along one axis: **could a future
+model learn this from the world's data?**
+
+*Competence-context* — style guides restating community norms, tutorials for
+popular frameworks, "think step by step" scaffolding, explanations of common
+tools — is exactly what the next model learns without you. Its value has a
+built-in expiry date, and writing it is investment in a depreciating asset. Every
+model release quietly deletes part of that work.
+
+*Decision-context* records what no training corpus can contain — not because it
+is secret, but because it is **chosen**: which of five reasonable frameworks your
+team standardized on; what "done" means in your shop; your domain's vocabulary
+and your project's invariants; which trade-offs you accepted and why. The model
+knows every option; it cannot know your selection. Decisions are the one
+commodity pretraining cannot manufacture.
+
+Hence the transposed principle: **context encodes decisions, not competence.**
+It is DRY with the model as the canonical copy of everything general — and it is
+the selection criterion this book's earlier chapters kept promising: the filter
+applied before any token of context gets written, including at the flywheel's
+write port (@sec-feedback-loop).
+
+## The boundary cases
+
+The axis is clean; reality dips near it. Three cases repay care.
+
+**Competence the model has, wrongly.** Models overconfidently misremember
+fast-moving specifics — current API surfaces, model names, pricing. Correcting
+the weights' *errors* is not restating their competence; it is reference
+material, legitimate but fast-aging (@sec-aging-gradients) — date it, and prefer
+teaching the agent to *look it up* over transcribing the answer.
+
+**Competence dressed as decision.** "Write clean, well-tested code" looks like a
+convention; it is generic competence the model already has, stated at zero
+information. The test: if every competent team would write the same sentence, it
+is not your decision. "Coverage threshold is 85% and CI blocks below it" — *that*
+is a decision.
+
+**Procedure.** Multi-step workflows mix the model's abilities with your choices.
+The principle still cuts: record the choices — the order you insist on, the gates,
+the paths — and let competence fill the gaps. This is the compression that makes
+skills deep, and it leads directly into the next chapter.
+
+The payoff of ruthless selection is compact: context made almost entirely of
+decisions is context a model cannot obsolete — model upgrades *increase* its
+value, since better competence executes your decisions better. The Bitter Lesson
+stops being bitter when you stop competing with the tide and record only what it
+can never carry in.

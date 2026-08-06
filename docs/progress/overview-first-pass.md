@@ -15,13 +15,13 @@ bind every chapter; this tracker never restates them.
   - [x] `index.qmd` (Preface)
   - [x] `contents/shift/history-rhymes.qmd`
   - [x] `contents/shift/attention.qmd`
-- [ ] **M2 — Part II: Anatomy** — SHA: _
-  - [ ] `contents/anatomy/stack-at-a-glance.qmd` (anchor; Mermaid stack diagram)
-  - [ ] `contents/anatomy/semantic-context.qmd`
-  - [ ] `contents/anatomy/model.qmd`
-  - [ ] `contents/anatomy/harness.qmd`
-  - [ ] `contents/anatomy/artifact.qmd`
-  - [ ] `contents/anatomy/feedback-loop.qmd` (Mermaid flywheel)
+- [x] **M2 — Part II: Anatomy** — SHA: `6ac5002`
+  - [x] `contents/anatomy/stack-at-a-glance.qmd` (anchor; Mermaid stack diagram)
+  - [x] `contents/anatomy/semantic-context.qmd`
+  - [x] `contents/anatomy/model.qmd`
+  - [x] `contents/anatomy/harness.qmd`
+  - [x] `contents/anatomy/artifact.qmd`
+  - [x] `contents/anatomy/feedback-loop.qmd` (Mermaid flywheel)
 - [ ] **M3 — Part III: Old Principles, New Primitives** — SHA: _
   - [ ] `contents/principles/ssot.qmd`
   - [ ] `contents/principles/owning-the-context.qmd` (Mermaid DIP arrows)
@@ -42,8 +42,8 @@ bind every chapter; this tracker never restates them.
 
 ## Now / Next
 
-- **Now:** M2 — Part II: Anatomy.
-- **Next:** M3 — Part III: Principles.
+- **Now:** M3 — Part III: Principles (III.1–III.5, then III.6–III.10).
+- **Next:** M4 — Part IV: The Human Role.
 
 ## Confirmed contracts
 
@@ -77,3 +77,13 @@ from the approved outline land here the moment they're made.
 - 2026-08-07 — (M1) Named the human-attention/model-attention trade as the era's
   "unit of account" in *Where Attention Gravitates*, so Part III chapters can refer
   to a single economic frame instead of re-arguing it.
+- 2026-08-07 — (M2) Added an "Using the analogy honestly" section to the anchor
+  chapter, stating the computing analogy's three failure points (stochastic
+  processor, steering memory, OS that spawns processors). Reason: an analogy this
+  load-bearing needs declared limits or careful readers will distrust the whole frame.
+- 2026-08-07 — (M2) Introduced "negative marginal value" as a named property of
+  context in *Semantic Context*. Reason: the concept recurs in at least three
+  Part III chapters; naming it once in Anatomy lets them reference instead of re-derive.
+- 2026-08-07 — (M2) Framed the flywheel's distillation step as *editorial, not
+  mechanical* — bridging directly into Part III/IV themes of judgment. Reason:
+  keeps the anatomy honest about where automation ends.

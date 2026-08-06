@@ -1,12 +1,61 @@
-# Single Source of Truth → Canonical Homes and Proxies
+# Single Source of Truth → Canonical Homes and Proxies {#sec-ssot}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+The old principle is bedrock: every piece of knowledge in a system has exactly one
+authoritative representation [@hunt1999]. Duplicate a fact and the copies drift;
+drift breeds the class of bug where two parts of a system confidently disagree.
+Software engineering built its hygiene around this — one schema, one config, one
+definition, everything else derived.
 
-**Covers:** One governed home per piece of context; every harness-visible location a
-pure proxy (symlinks, `dist/` builds, registries). Drift as the failure mode; a
-checkable invariant as the cure.
+The transposition is direct, because the new era multiplies exactly the conditions
+that make duplication tempting. The same conventions are wanted by multiple
+harnesses, each with its own expected file and format. The same instructions are
+relevant at user level, project level, and inside individual skills. The obvious
+move — paste the text wherever it is wanted — is the old sin with new stakes:
+drifted context does not fail a compile. It quietly steers an agent with last
+quarter's convention, and the failure surfaces as inexplicable behavior weeks
+later.
 
-**Purpose:** the foundational hygiene rule. Placed first because every subsequent
-chapter presumes you know *where* a piece of context canonically lives.
+## The pattern: one home, many proxies
+
+The transposed principle: **every piece of context has one canonical, governed
+home; every other location that wants it gets a proxy, never a copy.**
+
+A proxy is any mechanism that makes the canonical content visible elsewhere
+without forking its identity: a symlink from a harness's expected path into the
+governed repository; a built artifact compiled from canonical sources by a script;
+an injection hook that reads the canonical file at session start. The forms
+differ; the invariant is shared — *editing the proxy's target is editing the
+canon, and the canon has exactly one address.*
+
+The same discipline covers derived context. When instructions are assembled from
+parts — a distribution file built from sources, a context map generated from
+config — the build must be reproducible and one-directional. Hand-editing a built
+artifact is the same sin as editing a compiled binary: the change works until the
+next build silently reverts it.
+
+## Make drift checkable
+
+A rule that lives only in good intentions decays; SSOT earned its keep in the old
+era through enforcement — linters, migrations, immutable build pipelines. The
+transposition inherits the obligation. Registries of proxies can be audited: a
+doctor command that walks every harness-visible location and verifies it resolves
+to a governed home, reporting any real file squatting where a proxy belongs.
+Unvendored drift becomes exit code 1 instead of a mystery. The specific tooling
+is unimportant; the property is *checkability* — at any moment, one command can
+answer "does every visible copy of my context trace to its canon?"
+
+## Why this chapter is first
+
+Everything else in Part III presumes this one. Owning the context
+(@sec-owning-the-context) is meaningless if the context has no single home to
+own. Aging and pruning (@sec-aging-gradients) require knowing where the
+authoritative version lives before retiring it. Even the feedback flywheel
+(@sec-feedback-loop) depends on it: distilled residue must land in the canon, not
+in whichever session-local copy happened to be nearest, or compounding becomes
+fragmentation.
+
+There is also a deeper reading. A single source of truth is what makes context an
+*asset* rather than an exhaust stream. Assets have titles — a definite location, a
+definite owner, a definite history. Scattered duplicates have none of these. The
+first act of ownership is deciding where a thing lives; the next chapter is about
+who it belongs to.

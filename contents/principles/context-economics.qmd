@@ -1,12 +1,70 @@
-# Memory Hierarchy → Context Economics
+# Memory Hierarchy → Context Economics {#sec-context-economics}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+Computer architecture solved a permanent dilemma with a permanent pattern. Fast
+storage is scarce; capacious storage is slow; so machines layer them — registers,
+caches, RAM, disk, network — and the discipline of the hierarchy is *placement*:
+hot and tiny near the processor, cold and bulky far away, promotion on demand.
+No one puts a database in a register. The pattern survives because the dilemma
+does.
 
-**Covers:** Eager context is a register, skills are disk, fetched docs are network —
-same cost gradient, same discipline: hot and tiny stays resident, cold and bulky
-loads on demand. Attention dilution as the cost of getting this wrong.
+The semantic stack reproduces the dilemma exactly. The context window is the fast
+layer: everything in it is immediately available to the model — and every token
+of it is paid for on every request, in money and in the attention dilution of
+@sec-semantic-context. Outside the window lie progressively colder stores:
+loadable skill bodies, project files an agent can read, docs behind an index,
+the searchable web. Capacious, cheap — and invisible until an action fetches
+them.
 
-**Purpose:** the performance chapter — *where* context should live along the
-eager/lazy axis, completing the what/how/where triad with the two chapters before it.
+```{mermaid}
+%%| fig-cap: "The context hierarchy: capability rises toward the window; cost per token rises with it."
+%%| label: fig-hierarchy
+flowchart TD
+  R["Resident / eager<br/>system prompt · instructions · skill descriptions"]
+  L["Loadable / lazy<br/>skill bodies · repo files · docs behind an index"]
+  F["Fetchable<br/>web · APIs · other machines"]
+  R -->|"demotion: prune, summarize, index"| L
+  L --> F
+  F -->|"promotion: trigger, read, fetch"| L
+  L -->|"on demand"| R
+```
+
+## The allocation discipline
+
+Transposed, the hierarchy's rules read almost unchanged.
+
+**Residency must be earned.** The eager layer is the register file: reserved for
+what shapes *every* session — identity, core conventions, the one-line interfaces
+of deeper modules (@sec-deep-modules). The test for a resident line is brutal:
+would most sessions go worse without it? If only some sessions need it, it wants
+demotion behind a trigger.
+
+**Load on demand, by design.** The middle layer is where most context belongs —
+organized for *retrieval*, not reading: descriptions that fire reliably, indexes
+with one-line summaries, files named so an agent can guess them. Lazy context
+fails differently from eager context: not by diluting, but by never being found.
+Findability is this layer's version of a cache hit.
+
+**Mind the miss costs.** A hierarchy is tuned by its misses. An eager-layer miss
+— a convention that *should* be resident but isn't — costs a wrong turn plus
+human correction: expensive, and the strongest argument for promotion. A lazy
+miss costs a lookup. Perfect residency is not the goal; cheap misses are.
+
+**Cache invalidation is real here too.** Resident context is trusted context; a
+stale line in the eager layer misleads with full authority. The hierarchy thus
+feeds the aging discipline of @sec-aging-gradients: the hotter the layer, the
+more often its contents deserve re-verification.
+
+## The renewable budget
+
+One economic property has no hardware counterpart. Human attention spent
+*placing* context — promoting the hard-won finding, demoting the once-hot
+convention, pruning the stale line — is spent once; the model's attention saved
+by good placement is saved on *every subsequent request*. The exchange rate
+between the era's two budgets (@sec-attention) is most favorable exactly here, in
+the unglamorous work of keeping the hierarchy honest. Registers were never
+allocated by sentiment; neither is a context window.
+
+This closes the part's first movement — what deserves context (@sec-decisions),
+how to package it (@sec-deep-modules), where to place it (this chapter). The
+next movement turns from authoring context to building the artifacts the
+collaboration ships.

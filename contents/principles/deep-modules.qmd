@@ -1,12 +1,62 @@
-# Deep Modules → Skills as Information Hiding
+# Deep Modules → Skills as Information Hiding {#sec-deep-modules}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+Ousterhout's measure of a good module is geometric: interface small, functionality
+deep [@ousterhout2018]. A deep module hides substantial complexity behind a simple
+face — the caller learns little, gains much. Shallow modules invert the ratio:
+interfaces nearly as complex as what they conceal, imposing learning costs they
+never repay. Behind the geometry stands the older idea of information hiding: a
+module's value is what its users *don't* have to know.
 
-**Covers:** A skill is Ousterhout's deep module reborn: name + one-line description
-as the narrow interface, the full procedure hidden until triggered. Writing
-descriptions as interface design for a forgetful, text-only reader.
+The transposition targets the primitive built for procedural context: the
+**skill** — a packaged set of instructions a harness can load on demand. A skill
+has exactly the anatomy of a module:
 
-**Purpose:** the craft chapter — *how* to package procedural context once the
-previous chapter has decided it deserves to exist.
+- **Interface:** a name and a one-line description — all that is resident in the
+  window, session after session.
+- **Implementation:** the full procedure — steps, edge cases, tool
+  incantations, references — loaded only when the description matches the task.
+
+Depth translates directly. A deep skill hides an afternoon's worth of hard-won
+procedure behind a dozen resident words. A shallow skill spends its interface
+budget on something the model could have improvised — a wrapper around competence,
+Ousterhout's "classitis" reborn as skill sprawl. The depth test from
+@sec-decisions applies at the module scale: if deleting the skill body and letting
+the model improvise yields roughly the same outcome, the skill was shallow,
+and its description was pure dilution.
+
+## The interface is a retrieval contract
+
+One respect in which skills are harder than classic modules: the caller is a
+stochastic reasoner deciding *whether* to call at all. A function's caller invokes
+it by name, deliberately. A skill's description must cause a busy model to
+recognize, mid-task, that this procedure applies — and to leave it alone
+otherwise.
+
+That makes description-writing a distinct craft: state *when to reach for this*
+(triggers, symptoms, task shapes), not a summary of contents. False negatives are
+silent — the agent reinvents the procedure, badly, and no error tells you the
+skill existed. False positives are noisy — irrelevant procedure loads and dilutes.
+Every word of the description is charged against the eager budget of
+@sec-context-economics, so the craft is compression under a recall constraint:
+the fewest resident words that still fire on every task the body serves.
+
+## Progressive disclosure is information hiding
+
+The mechanism enabling depth — one line resident, body on demand — is the era's
+general pattern of *progressive disclosure* (@sec-semantic-context), and it is
+information hiding by another name. What Parnas hid from other programmers to
+contain change, a skill hides from the context window to contain dilution. Both
+share the deeper insight: hiding is a *service to the consumer*, whose scarce
+resource — a human's comprehension, a model's attention — is protected by not
+being shown what it doesn't yet need.
+
+The pattern recurses beyond skills. A docs tree whose index carries one-line
+summaries, loading full documents only when relevant, is a deep module. So is a
+well-designed tool whose schema explains itself at call time. The unit varies;
+the geometry is the same test: *how much does the resident surface cost, and how
+much capability does it unlock?*
+
+Depth, then, is the packaging discipline for everything @sec-decisions selects:
+record only decisions, and hide even those behind the narrowest interface that
+retrieval allows. What remains is placement — which layer of the memory hierarchy
+each piece should occupy. That allocation problem is next.
