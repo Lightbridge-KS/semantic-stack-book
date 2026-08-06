@@ -1,14 +1,92 @@
-# A Working System
+# A Working System {#sec-context-castle}
 
 ::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
+This part is deliberately different from the rest of the book: first-person,
+dated (written August 2026), and perishable by design. The spine's principles
+should outlive every tool named here; this chapter records one real system that
+cashes them, rot and all.
 :::
 
-**Covers:** The author's real setup as a dated, honest worked example: a
-harness-neutral canonical home for instructions and skills, proxy registries per
-harness, a governed skill taxonomy, repo memory conventions, and the feedback loop
-in daily operation. What worked, what rotted, what got deleted.
+I am a diagnostic radiologist who codes. My days split between reading images,
+managing an AI R&D team, and data science — which means my collaboration with
+agents spans several machines, several harnesses, and work ranging from hospital
+projects to personal tooling. That spread is exactly what forced the system I
+describe here: nothing teaches you dependency inversion like watching a
+convention you need exist in four places, three formats, and two versions.
 
-**Purpose:** cash the book's claims in a running system — and quarantine everything
-harness-specific and perishable into this one clearly-dated part, so the conceptual
-spine ages well.
+## Git repositories as the castle
+
+The strategy that everything else hangs on: **my accumulated context lives in
+ordinary Git repositories, pushed to GitHub, owned by me — and no harness ever
+touches the originals.** I think of it as a castle. Inside the walls: an
+*instructions* repository holding my user-level conventions — who I am, how I
+work, my software-design taste — compiled per harness into distribution files;
+and a *tooling* repository holding skills, scripts, and hooks. A private sibling
+repository holds the organizationally sensitive content, same machinery,
+different walls. Outside the walls: each harness's expected location —
+`~/.claude/skills/`, its equivalents elsewhere — contains **symlinks only**,
+pure proxies resolving into the castle (@sec-ssot).
+
+```{mermaid}
+%%| fig-cap: "The context castle: canonical repos inside the walls; harnesses see only proxies."
+%%| label: fig-castle
+flowchart LR
+  subgraph CASTLE["The castle — Git repos on GitHub, mine"]
+    AI["Instructions repo<br/>(conventions · taste · people · devices)"]
+    AS["Tooling repo<br/>(skills · scripts · hooks)"]
+    PS["Private sibling<br/>(sensitive content only)"]
+  end
+  D["Built dist files,<br/>one per harness dialect"] --> AI
+  R1["Harness A registry<br/>(symlinks only)"] --> AS
+  R2["Harness B registry<br/>(symlinks only)"] --> AS
+  R1 --> PS
+  H1["Harness A"] -.reads.-> D
+  H1 -.reads.-> R1
+  H2["Harness B"] -.reads.-> R2
+```
+
+Why Git and GitHub specifically, rather than any purpose-built context store?
+Because they already solve every hard problem ownership raises. History: every
+convention carries its whole revision story — I can see what I believed last
+year and why it changed. Portability: a clone is a full copy; no harness, no
+vendor, no export feature stands between me and my own thought. Replication: the
+same castle serves every machine I work on. Review: changes to context arrive as
+diffs, reviewable like any code — because context *is* code now
+(@sec-semantic-context). The boring-technology choice is itself an application
+of the book's thesis: faced with a new problem, reach first for the old
+principle — and often, the old infrastructure.
+
+The invariant that keeps the castle honest is checkable: a real directory
+sitting in a proxy registry is drift, and a doctor command reports it with a
+non-zero exit. I do not audit by vigilance; I audit by running a script
+(@sec-ssot).
+
+## The flywheel, observed
+
+The compounding promised in @sec-feedback-loop is real, and slower than the
+diagram implies. Repos that matter carry a committed memory tree — settled
+design separated from live progress from dated reference, by aging gradient
+(@sec-aging-gradients). Sessions write back: trackers update as work lands,
+decisions get logged with reasons, procedures that survive a few repetitions
+graduate into skills. This book is itself a run of that loop — planned against a
+tracker, drafted by an agent steered with the moves of @sec-steering, every
+structural deviation logged. The honest observation: the write-back is the
+discipline that decays first when I am busy, and every lapse is paid for in
+re-explanation weeks later. The flywheel does not run itself.
+
+## What rotted
+
+The system's failures taught more than its successes. My earliest skills were
+competence-context — careful procedural walkthroughs of things models soon did
+better unaided. Model releases turned them from helpful to limiting, exactly the
+"rot by improvement" of @sec-aging-gradients; they are deleted, and an entire
+early skills repository sits archived as a monument to the lesson of
+@sec-decisions: record decisions, not competence. Reference-context for
+fast-moving tools went stale quietly and misled loudly. And more than once the
+mirror of @sec-conways-law showed me structure for work I no longer do —
+faithfully maintained, purely from momentum.
+
+If you take one thing from this chapter, take the posture rather than the
+layout: put your context somewhere that is *yours*, make every harness a
+tenant, let history accumulate, and delete without sentiment. The castle is just
+Git. The ownership is the point.

@@ -33,9 +33,9 @@ bind every chapter; this tracker never restates them.
   - [x] `contents/principles/agent-experience.qmd`
   - [x] `contents/principles/conways-law.qmd`
   - [x] `contents/principles/aging-gradients.qmd`
-- [ ] **M4 — Part IV: The Human Role** — SHA: _
-  - [ ] `contents/human/taste-and-verification.qmd`
-  - [ ] `contents/human/steering.qmd`
+- [x] **M4 — Part IV: The Human Role** — SHA: `44f1b3a`
+  - [x] `contents/human/taste-and-verification.qmd`
+  - [x] `contents/human/steering.qmd`
 - [ ] **M5 — Part V: Case Study** (first-person) — SHA: _
   - [ ] `contents/case-study/context-castle.qmd` (Mermaid castle-and-proxies map)
 - [ ] **M6 — Publish**: GitHub (`Lightbridge-KS/semantic-stack-book`, public) + Netlify (`semantic-stack-lightbridge.netlify.app`) — SHA: _
