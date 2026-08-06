@@ -38,11 +38,11 @@ bind every chapter; this tracker never restates them.
   - [x] `contents/human/steering.qmd`
 - [x] **M5 — Part V: Case Study** (first-person) — SHA: `3a38d34`
   - [x] `contents/case-study/context-castle.qmd` (Mermaid castle-and-proxies map)
-- [ ] **M6 — Publish**: GitHub (`Lightbridge-KS/semantic-stack-book`, public) + Netlify (`semantic-stack-lightbridge.netlify.app`) — SHA: _
+- [x] **M6 — Publish**: GitHub (`Lightbridge-KS/semantic-stack-book`, public) + Netlify (`semantic-stack-lightbridge.netlify.app`, verified 200) — deployed 2026-08-07 via Netlify CLI (site id `d4e11fb4-eaa4-41ba-aa4a-1459aa3aa048`)
 
 ## Now / Next
 
-- **Now:** M6 — publish to GitHub + Netlify.
+- **Now:** first pass complete; awaiting user review of the full draft.
 - **Next:** second pass (revision against user review) — future tracker.
 
 ## Confirmed contracts

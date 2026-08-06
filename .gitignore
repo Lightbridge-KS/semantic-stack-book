@@ -2,3 +2,6 @@
 /_book/
 
 **/*.quarto_ipynb
+
+# Local Netlify folder
+.netlify
