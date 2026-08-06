@@ -11,10 +11,10 @@ bind every chapter; this tracker never restates them.
 ## Milestones
 
 - [x] **M0 — Foundations**: this tracker, `references.bib` (real citations), `README.md` — SHA: `1731c0f`
-- [ ] **M1 — Preface + Part I: The Shift** — SHA: _
-  - [ ] `index.qmd` (Preface)
-  - [ ] `contents/shift/history-rhymes.qmd`
-  - [ ] `contents/shift/attention.qmd`
+- [x] **M1 — Preface + Part I: The Shift** — SHA: `030e3f3`
+  - [x] `index.qmd` (Preface)
+  - [x] `contents/shift/history-rhymes.qmd`
+  - [x] `contents/shift/attention.qmd`
 - [ ] **M2 — Part II: Anatomy** — SHA: _
   - [ ] `contents/anatomy/stack-at-a-glance.qmd` (anchor; Mermaid stack diagram)
   - [ ] `contents/anatomy/semantic-context.qmd`
@@ -42,8 +42,8 @@ bind every chapter; this tracker never restates them.
 
 ## Now / Next
 
-- **Now:** M0 — foundations.
-- **Next:** M1 — Preface + Part I.
+- **Now:** M2 — Part II: Anatomy.
+- **Next:** M3 — Part III: Principles.
 
 ## Confirmed contracts
 
@@ -70,3 +70,10 @@ Evolutionary changes made while writing — *what changed + why*. Structural dev
 from the approved outline land here the moment they're made.
 
 - 2026-08-07 — Tracker created; outline as approved, no deviations yet.
+- 2026-08-07 — (M1) Folded Knuth's literate programming into *History Rhymes* as "An
+  older rhyme": the economics of a second intelligent reader finally work — semantic
+  context as literate programming's wager paying out. Reason: the scaffold's
+  existing Knuth citation turned out to be load-bearing, not decoration.
+- 2026-08-07 — (M1) Named the human-attention/model-attention trade as the era's
+  "unit of account" in *Where Attention Gravitates*, so Part III chapters can refer
+  to a single economic frame instead of re-arguing it.

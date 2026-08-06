@@ -1,23 +1,76 @@
-# The Stack at a Glance
+# The Stack at a Glance {#sec-stack}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+Before any principle can be transposed, the new machinery needs names. This
+chapter gives the whole picture at once; the rest of Part II examines each piece.
 
-**Covers:** The full picture in one chapter: the computing analogy — model ≈
-processor, context ≈ memory, harness ≈ operating system, artifact ≈ output, feedback
-loop ≈ the write-back path — with one diagram the rest of the book keeps pointing
-back to.
+The frame is a deliberate analogy to classical computing. It is not a metaphor for
+decoration — it is the book's working model, and it earns its keep by making old
+intuitions portable.
 
+```{mermaid}
+%%| fig-cap: "The semantic stack. The harness runs the loop; context feeds the model; artifacts flow out — and back in."
+%%| label: fig-stack
+flowchart LR
+  H(["Human<br/>(authors & steers)"])
+  subgraph HAR["Harness — the operating system"]
+    direction LR
+    CTX["Semantic Context<br/>(the memory)"]
+    M["Model<br/>(the processor)"]
+    CTX --> M
+    M -->|"tool results"| CTX
+  end
+  A["Artifact<br/>(code · docs · protocols · context)"]
+  H --> CTX
+  M --> A
+  A -.->|"feedback loop"| CTX
 ```
-            ┌───────────── Harness (OS) ─────────────┐
-            │   ┌─────────┐        ┌─────────┐       │
- Human ───► │   │ Context │ ─────► │  Model  │       │ ───► Artifact
- (steers)   │   │ (memory)│        │  (CPU)  │       │   (code/docs/context)
-            │   └────▲────┘        └─────────┘       │         │
-            └────────┼───────────────────────────────┘         │
-                     └────────── feedback ─────────────────────┘
-```
 
-**Purpose:** orientation. A reader who stops here still leaves with the mental
-model; every later chapter zooms into one box of this diagram.
+**The model is the processor.** A trained entity carrying vast knowledge, learned
+competence, and a personality shaped by its training. It computes over meaning the
+way a CPU computes over bits: powerfully, quickly, and with no memory of its own
+beyond what each cycle hands it (@sec-model).
+
+**Semantic context is the memory.** Everything the model sees: system prompts,
+project instructions, skills, tool definitions, conversation, tool results. Like
+physical memory it is finite, hierarchical, and the chief performance bottleneck —
+what gets loaded, and when, determines what the processor can do (@sec-semantic-context).
+
+**The harness is the operating system.** The mechanism surrounding the model that
+turns single completions into sustained work: the agentic loop, tool mediation,
+permissions, subagents, planning modes, scheduling. It grants the model actuation,
+iteration, and persistence (@sec-harness).
+
+**The artifact is the output.** Not only code: documents, protocols, procedures —
+and, crucially, more context. Anything durable the collaboration produces that
+carries value forward (@sec-artifact).
+
+**The feedback loop is the write-back path.** Artifacts flow back into future
+context — memory files, design docs, distilled skills — making the whole system
+one that compounds with use instead of resetting between sessions
+(@sec-feedback-loop).
+
+## The human's position
+
+One box in @fig-stack sits outside the harness, and its placement is the point.
+The human is not a component of the stack; the human is its author and operator —
+writing the memory, steering the operating system, judging the output. Every era
+of computing has had a diagram like this one, and in every era the interesting
+question has been the same: given this machinery, where does a human hour buy the
+most? Part I answered: in the context box and on the arrows — authoring and
+steering. The chapters ahead examine each box with that answer in mind.
+
+## Using the analogy honestly
+
+An analogy this convenient deserves suspicion, so its limits are worth stating up
+front. The "processor" is stochastic — identical inputs need not produce identical
+outputs, which no CPU tolerates and @sec-proofs-to-confidence must reckon with.
+The "memory" is not neutral storage: everything in it *steers* the computation,
+relevant or not, which is why loading it is an act of authorship rather than
+allocation. And the "operating system" does not merely schedule the processor — it
+can spawn more of them, fork isolated workspaces, and pause for human judgment,
+mechanisms with no clean 1970s counterpart.
+
+Held with those caveats, the analogy does real work: it tells you where to look
+for old principles. Memory suggests a hierarchy; an OS boundary suggests
+portability concerns; a write-back path suggests compounding. Those hunches are
+the itinerary for Part III.

@@ -1,12 +1,62 @@
-# The Model (the Processor)
+# The Model (the Processor) {#sec-model}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+The model is the trained entity at the stack's center: the component that supplies
+intelligence. Everything else in the anatomy exists to feed it, direct it, or
+capture what it produces. Engineering with it well requires knowing exactly what
+lives inside it — because whatever lives inside it need never be supplied from
+outside.
 
-**Covers:** What lives in weights and only in weights: knowledge, competence,
-personality, a training cutoff. Non-determinism as an intrinsic property, not a
-defect. What you can steer versus what you cannot change.
+## What is in the weights
 
-**Purpose:** define the boundary of what context should *never* re-teach. This
-chapter earns the "decisions, not competence" criterion before Part III uses it.
+Three things, none of them editable from where you sit.
+
+**Knowledge.** A vast, compressed representation of the recorded world up to a
+training cutoff: languages, APIs, idioms, domains, the accumulated common sense of
+technical practice. The operational consequence is easy to understate: the model
+has already read the manual. Most manuals.
+
+**Competence.** Not just facts but skill — the ability to write idiomatic code,
+decompose problems, follow conventions it has seen ten thousand times. Competence
+in the weights improves with every model generation, on someone else's budget and
+schedule. Anything you build that duplicates it is a depreciating asset
+(@sec-decisions).
+
+**Personality.** Training and fine-tuning yield dispositions: how the model
+handles ambiguity, how it hedges, when it asks versus assumes. A harness's
+system prompt modulates this but does not create it. Two models given identical
+context are different collaborators, in ways that matter for taste and steering.
+
+## What is not in the weights
+
+The complement list is exactly the list of what context is *for*: everything
+after the cutoff; everything private — your codebase, your conventions, your
+infrastructure, your people; and everything that is a *choice* rather than a
+fact. The model knows every testing framework ever documented; it cannot know
+which one your team standardized on, because that is not knowledge — it is a
+decision. This boundary between what the weights hold and what they cannot hold
+is, transposed, the oldest rule in the book: don't repeat yourself. The weights
+are the ultimate upstream; context that duplicates them is a copy that will go
+stale (@sec-decisions).
+
+## The processor is stochastic
+
+One property separates this processor from every earlier one: identical inputs do
+not guarantee identical outputs. Sampling is probabilistic by design, and even at
+its most constrained, behavior shifts across model versions. Non-determinism is
+not a defect to be engineered away — it is intrinsic to a component whose value
+*is* judgment under ambiguity. A deterministic model would be a lookup table.
+
+The consequences thread through the whole book. Verification must move from
+proofs to confidence (@sec-proofs-to-confidence). Systems embedding a model need
+deterministic shells around the stochastic core (@sec-determinism-boundary). And
+the human's role tilts toward judgment precisely because the machine's output
+varies (@sec-taste).
+
+## Steering, not programming
+
+What remains controllable is the model's *inputs*: context and, through the
+harness, the structure of its work. This is why the era's core activity is
+authorship and steering rather than configuration. One does not program the
+processor; one *briefs* it — and the quality of the briefing, more than any
+parameter, determines the quality of the work. The mechanism that turns a briefed
+model into a working agent is the harness, taken up next.

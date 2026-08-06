@@ -1,14 +1,61 @@
-# Semantic Context (the Memory)
+# Semantic Context (the Memory) {#sec-semantic-context}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+Semantic context is everything the model sees: the totality of text — instructions,
+definitions, examples, results — present in its window when it computes. The
+untrained intuition treats this as "the prompt," a single undifferentiated blob.
+The working reality is a structured, layered artifact with a lifecycle, and
+learning to see that structure is the first skill of the new era.
 
-**Covers:** Everything the model sees, taxonomized along two axes: **arrival time**
-(eager — system prompt, project instructions, session-start hooks — versus lazy —
-skill bodies, tool results, fetched docs) and **ownership** (vendor / harness / user /
-project / conversation). Progressive disclosure as the core mechanism; the context
-window as a scarce, diluting resource.
+## Two axes
 
-**Purpose:** elevate context from "prompt text" to an engineered artifact with
-structure, lifecycle, and economics — the thing this whole book is about authoring.
+Context organizes along two independent axes.
+
+**Arrival time.** Some context is *eager* — present from the session's first
+token: the system prompt, user- and project-level instructions, the descriptions
+of available tools and skills, memory injected by session-start hooks. Other
+context is *lazy* — it arrives mid-session as a consequence of action: the body of
+a skill when triggered, a file when read, a tool result when a command runs, a
+page when fetched. Eager context shapes everything but costs its keep on every
+request; lazy context is nearly free until summoned. The art of *progressive
+disclosure* — a one-line description resident, the full procedure loaded on
+demand — is the art of moving material from the eager column to the lazy one
+without losing its findability.
+
+**Ownership.** Every piece of context has an author responsible for its
+freshness: the harness vendor (system prompt, built-in tool definitions), the
+user (personal instructions, taste, conventions), the project (repository
+instructions, design docs), or the conversation itself (everything accumulated
+this session). Ownership predicts trust and maintenance: vendor context updates
+under your feet, project context is governed by review, conversational context
+evaporates unless deliberately distilled (@sec-feedback-loop).
+
+## A scarce, diluting resource
+
+The context window is finite, but its scarcity is subtler than a byte count.
+Model attention spreads across everything present: every paragraph competes with
+every other, and irrelevant material does not merely waste space — it actively
+taxes the model's focus on what matters. A window can be far from full and
+already polluted.
+
+This gives context a property ordinary memory lacks: **negative marginal value**.
+Adding true-but-irrelevant material can make outcomes worse. The discipline that
+follows is closer to editing than to storage management — the question is never
+"could this help?" but "does this pay for its dilution?" Part III returns to this
+twice, as a selection criterion (@sec-decisions) and as an allocation problem
+(@sec-context-economics).
+
+## Context is authored, not accumulated
+
+The final shift of perspective: treat context as an engineered artifact — written
+deliberately, versioned, reviewed, refactored, deleted — rather than sediment
+that accretes. The difference is visible within weeks in any working setup.
+Accumulated context grows contradictory, stale, and bloated; the model receives
+last month's convention beside this month's reversal and silently splits the
+difference. Authored context has an owner, a canonical home, and a lifecycle;
+when a decision changes, one file changes.
+
+This is why the book insists on the term *semantic context* rather than
+"prompts." A prompt is something you type; context is something you **engineer** —
+and everything one knows about engineering text artifacts (source control, review,
+single sources of truth, modularity) applies to it. Demonstrating that claim in
+detail is Part III's job.

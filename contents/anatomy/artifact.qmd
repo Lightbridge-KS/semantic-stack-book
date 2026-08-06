@@ -1,12 +1,60 @@
-# The Artifact (the Output)
+# The Artifact (the Output) {#sec-artifact}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+What does the collaboration actually produce? The reflexive answer — code — is the
+old era talking. Code remains the prototypical artifact, but the honest inventory
+is wider: an **artifact** is anything durable the collaboration produces that
+carries value forward. Four families cover the territory.
 
-**Covers:** Widening "software" to *value-bearing artifact*: code, but also
-protocols, procedures, documents — and context itself. Every artifact now has two
-audiences, human and agent, and one surface.
+**Code**, still: applications, libraries, scripts, infrastructure — the artifacts
+that execute.
 
-**Purpose:** break the code-centric habit. Once context is recognized as a
-legitimate output, the feedback chapter becomes obvious rather than surprising.
+**Documents**: design docs, analyses, reports, decision records — artifacts whose
+value is carried by meaning rather than execution. The old era treated these as
+overhead around the real work. In the new era they are load-bearing: a design doc
+is read by the next agent session as instructions, not archaeology.
+
+**Protocols and procedures**: checklists, workflows, runbooks, conventions —
+artifacts that encode *how* work happens so that it happens the same way twice.
+Once a procedure is written down, both humans and agents can execute it; an
+unwritten procedure exists only as luck.
+
+**Context itself**: memory files, skills, instruction sets, glossaries. The
+collaboration's most distinctive output — artifacts whose purpose is to improve
+future collaborations. They get a chapter of their own (@sec-feedback-loop).
+
+The families blur at the edges, and the blurring is the point. A well-written
+procedure is executable by an agent, which makes it software by any functional
+definition. The boundary that used to matter — "is it code?" — matters less than
+the question that now governs design: *who consumes it?*
+
+## Two audiences, one surface
+
+Every artifact now has two readers: humans and agents. Not two versions — the
+same file, the same interface, the same error message serves both. This is the
+era's distinctive design constraint, and it is stricter than either audience
+alone.
+
+Consider what each reader needs. The human wants clarity, brevity, and visual
+structure. The agent — a capable but forgetful reasoner, text-only, paying for
+every token — wants self-containment, explicit conventions, and output that
+teaches the next move. The demands align far more than they conflict: almost
+everything that makes an artifact good for the agent makes it better for the
+human. A README exact enough for an agent to act on is a README a new teammate
+can act on too. The lazy failure modes differ, though — prose that gestures
+("see above", "as usual") fails the agent silently, while machine-oriented
+terseness fails the human. Designing one surface that serves both is a skill,
+and Part III gives it a principle of its own (@sec-agent-experience).
+
+## Where the intelligence lives
+
+One design decision now attaches to every artifact: **does it contain
+intelligence, or is it driven by intelligence?** A deterministic tool that an
+agent drives stays testable, predictable, cheap — the agent supplies the
+reasoning at call time. An artifact with a model embedded inside it buys
+adaptivity at the price of a stochastic core that must be shelled in contracts
+and evals. Neither choice is wrong; making the choice *implicitly* is. The full
+treatment is @sec-determinism-boundary.
+
+The inventory of outputs closes the static anatomy: memory, processor, operating
+system, output. What remains is the arrow that makes the stack a system rather
+than a pipeline — the one pointing backward.

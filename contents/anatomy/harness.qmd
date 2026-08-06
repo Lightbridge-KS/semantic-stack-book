@@ -1,14 +1,65 @@
-# The Harness (the Operating System)
+# The Harness (the Operating System) {#sec-harness}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+A model alone completes text. Ask it a question, receive an answer, and the
+transaction ends — nothing happened in the world. The harness is everything wrapped
+around the model that converts completions into *work*: the agentic loop at the
+core, and a growing set of mechanisms around it. If the model is the processor,
+the harness is the operating system — the layer that schedules computation,
+mediates access to the world, and keeps state alive across runs.
 
-**Covers:** The agentic loop plus everything around it: tool mediation, permissions,
-subagents, plan mode, scheduling, memory persistence. What it actually grants the
-model — **actuation** (thought becomes effect), **iteration** (outcomes get verified
-and retried), **persistence** (state outlives the window).
+## The loop, then everything else
 
-**Purpose:** name the volatile layer. The reader must see the harness as replaceable
-infrastructure — this sets up the dependency-inversion chapter as a payoff, not an
-assertion.
+The primitive is the **agentic loop**: the model proposes an action, the harness
+executes it, the result returns as new context, and the model continues — until
+the task completes or a human intervenes. Everything else a modern harness offers
+elaborates this loop:
+
+- **Tool mediation** — the harness owns every dangerous verb. The model requests;
+  the harness executes, under permissions the human configured. File edits, shell
+  commands, network calls all pass through this gate.
+- **Concurrency** — subagents and agent teams: spawning further model instances
+  with their own context windows, for parallelism or for isolation of noisy work.
+- **Modes and gates** — plan-then-approve workflows, checkpoints, human
+  confirmation on irreversible actions: structured places where judgment enters
+  the loop.
+- **Scheduling and persistence** — sessions that pause and resume, recurring
+  runs, memory that survives the window, state handed off between agents.
+
+## What the harness actually grants
+
+The inventory above compresses into three capabilities, and the triple is worth
+memorizing — it is what separates an agent from an oracle.
+
+**Actuation.** Thought becomes effect. The model's output stops being advice for
+a human to carry out and becomes action the harness performs directly.
+
+**Iteration.** Actions produce observable results, results return as context, and
+the model gets to be *wrong safely* — run the test, read the failure, fix, rerun.
+Iteration is what lets a stochastic processor converge on correct outcomes: the
+loop, not the completion, is the unit of reliability (@sec-proofs-to-confidence).
+
+**Persistence.** State outlives the context window: files written, memory
+recorded, progress trackers updated, handoffs filed. Persistence is what makes
+the feedback loop of @sec-feedback-loop physically possible — without it, every
+session is amnesiac and nothing compounds.
+
+## The volatile layer
+
+One more property matters as much as the capabilities: the harness is the
+stack's **fastest-changing layer**. Models turn over in years; principles hold
+for decades; harnesses sprout features monthly, and whole harnesses rise and fall
+inside a single project's lifetime. Today's configuration format, skill registry,
+or subagent API is a fashion, not a foundation.
+
+This volatility is not a complaint — competition at the harness layer is why the
+capabilities keep improving. But it dictates a posture: **treat the harness as
+infrastructure you rent, not identity you own.** Anything precious — your
+conventions, your taste, your accumulated context — must live in a form that
+survives harness churn, coupled to any particular harness only through thin,
+replaceable adapters. Which harness runs your work matters far less than making
+sure your work doesn't belong to it.
+
+That posture has a name in the old canon: dependency inversion. Its transposition
+is the central chapter of this book (@sec-owning-the-context). Before the
+principles, two components of the anatomy remain: what the collaboration
+produces, and how what it produces feeds back.

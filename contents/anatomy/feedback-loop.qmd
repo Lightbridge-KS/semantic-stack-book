@@ -1,14 +1,69 @@
-# The Feedback Loop (the Flywheel)
+# The Feedback Loop (the Flywheel) {#sec-feedback-loop}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+The four components so far form a pipeline: context in, artifacts out. What makes
+the stack a *system* is the arrow that closes it — artifacts flowing back into the
+context of every future session. This chapter is the dynamic view of the anatomy,
+and the climax of Part II: the reason a well-run setup compounds while an ad-hoc
+one resets to zero every morning.
 
-**Covers:** The dynamic view: artifacts flowing back into next session's context —
-memory files, docs trees, handoffs, skills distilled from lived sessions. Context
-that writes context. Why a well-run setup *compounds* while an ad-hoc one resets to
-zero every session.
+```{mermaid}
+%%| fig-cap: "The flywheel: each session's output enriches the next session's starting conditions."
+%%| label: fig-flywheel
+flowchart TD
+  C["Richer starting context<br/>(instructions · skills · docs · memory)"]
+  S["Session work<br/>(human steers, agent acts)"]
+  A["Artifacts<br/>(code · docs · decisions · findings)"]
+  D["Distillation<br/>(what deserves to persist?)"]
+  C --> S --> A --> D --> C
+```
 
-**Purpose:** the part's climax — it converts the static anatomy into a system that
-improves with use, and explains *why* owning the context (Part III) is worth the
-investment.
+## Context that writes context
+
+The old era had a rare and celebrated pattern: code that writes code — macros,
+generators, compilers-of-compilers. Exotic, powerful, handled with care. The new
+era's equivalent is ordinary and daily: **context that writes context**. A session
+ends and its residue is captured — a memory file recording a user preference, a
+design decision promoted into a doc, a debugging session distilled into a skill, a
+progress tracker updated with what landed and why. Next session, that residue is
+part of the starting conditions. The system is self-modifying by default; the only
+question is whether the modification is deliberate.
+
+Concretely, the write-back path runs through persistent artifacts the harness can
+inject or the agent can reach: per-project instruction files, memory directories,
+documentation trees with progress trackers and decision records, handoff notes
+between sessions, skills distilled from procedures that worked. Each is a
+different write latency to the same store — some updated within a session, some
+promoted deliberately after review.
+
+## Why compounding is the payoff
+
+Run the flywheel forward and the economics of @sec-attention resolve. An hour
+authoring context is expensive against a single session — that hour of steering
+might have just done the task. It is cheap against every session that ever loads
+the file. The flywheel converts human attention from an operating expense into
+capital: conventions stated once govern hundreds of future collaborations, and
+each artifact the loop captures raises the floor the next session starts from.
+
+The contrast case makes it vivid. Two engineers of equal skill use the same model
+and harness. One works ad-hoc: each session begins with re-explanation —
+what the project is, how tests run, which conventions hold — and each session's
+lessons evaporate at the window's edge. The other runs the flywheel: conventions
+canonical, decisions recorded, procedures distilled. After a month they are not
+having similar experiences. The first is paying rent; the second owns a
+compounding asset. The model was never the differentiator — the loop was.
+
+## The loop needs an editor
+
+The flywheel has a failure mode: run it without judgment and it compounds noise
+instead of signal. Not everything deserves to persist. A session's residue
+includes wrong turns, stale assumptions, and one-off details that would pollute
+future context (@sec-semantic-context) — captured indiscriminately, they dilute
+attention with obsolete decisions.
+
+So the distillation step in @fig-flywheel is not mechanical; it is editorial.
+*What deserves to persist* is a judgment call — the same selection criterion that
+governs all context authorship (@sec-decisions), applied at the loop's write
+port. The flywheel supplies the mechanism for compounding; the human supplies the
+taste that decides what compounds. That division of labor — mechanism from the
+stack, judgment from its operator — completes the anatomy, and is where the
+principles begin.
