@@ -36,14 +36,14 @@ bind every chapter; this tracker never restates them.
 - [x] **M4 — Part IV: The Human Role** — SHA: `44f1b3a`
   - [x] `contents/human/taste-and-verification.qmd`
   - [x] `contents/human/steering.qmd`
-- [ ] **M5 — Part V: Case Study** (first-person) — SHA: _
-  - [ ] `contents/case-study/context-castle.qmd` (Mermaid castle-and-proxies map)
+- [x] **M5 — Part V: Case Study** (first-person) — SHA: `3a38d34`
+  - [x] `contents/case-study/context-castle.qmd` (Mermaid castle-and-proxies map)
 - [ ] **M6 — Publish**: GitHub (`Lightbridge-KS/semantic-stack-book`, public) + Netlify (`semantic-stack-lightbridge.netlify.app`) — SHA: _
 
 ## Now / Next
 
-- **Now:** M4 — Part IV: The Human Role.
-- **Next:** M5 — Case Study, then M6 publish.
+- **Now:** M6 — publish to GitHub + Netlify.
+- **Next:** second pass (revision against user review) — future tracker.
 
 ## Confirmed contracts
 
@@ -98,3 +98,15 @@ from the approved outline land here the moment they're made.
   architecture turn out to be the same decision" — an explicit bridge tying III.6
   and III.7 together. Reason: the two chapters were drafted as siblings and the
   dependency deserved to be stated, not implied.
+- 2026-08-07 — (M4) *Taste and Verification* opens by collecting the deferred
+  questions from earlier chapters (flywheel's editor, eval's residue) rather than
+  defining taste abstractly. Reason: the part works better as the answer to debts
+  the spine already incurred than as a standalone essay.
+- 2026-08-07 — (M5) Case study titled "A Working System", opens with a dated
+  perishability callout, and closes on "the posture, not the layout". Reason:
+  quarantine-by-dating is a VISION invariant; the closing line keeps the chapter
+  useful after its tools rot.
+- 2026-08-07 — (M5) The book itself is cited in the case study as a run of the
+  flywheel (tracker-planned, agent-drafted, deviations logged). Reason: the
+  self-demonstrating invariant should be cashed somewhere concrete, and the case
+  study is the honest place.
