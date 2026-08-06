@@ -1,13 +1,66 @@
-# Steering Moves
+# Steering Moves {#sec-steering}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+Judgment without instruments is sentiment. The previous chapter argued that the
+human contribution concentrates into taste and verification; this one describes
+the *moves* through which that judgment actually reaches the machinery — the
+practices by which framing, direction, and correction get applied at the moments
+they matter. None of them is exotic. Their power is in being **named, ordered,
+and habitual** — a shared vocabulary between human and agent turns a vague
+intention ("let's be careful here") into an invocable procedure, which is the
+same trick that makes any protocol work (@sec-artifact).
 
-**Covers:** The named moves of collaboration — mapping unknown unknowns before
-planning, reshaping a request into an approved plan, stress-testing shared
-understanding through relentless interview. Framing work *before* building as the
-human's highest-leverage act.
+## The natural order
 
-**Purpose:** the practice chapter for Part IV — judgment (previous chapter) applied
-through concrete, repeatable moves.
+The moves arrange themselves around a single insight: **the leverage of human
+attention decreases monotonically through a task's life.** A correction at
+framing time costs a sentence; the same correction after building costs a
+rebuild. Steering is therefore front-loaded by design.
+
+**Map the unknowns first.** Before planning anything unfamiliar, spend a pass
+hunting *relevant unknown unknowns* — not everything one doesn't know, but the
+subset that would change the approach or the request itself. This is
+reconnaissance, not diligence theater: its output is a sharper question, and it
+earns the right to plan. Skipping it produces the era's signature waste — a
+flawless execution of the wrong task.
+
+**Plan and reshape.** With unknowns mapped, have the agent explore and propose
+before it builds; approve the plan, not the diff. The plan stage is where
+steering is cheapest — direction changes cost sentences — and where the human's
+framing gets *reshaped* by what exploration found. The approved plan then feeds
+the tracker that anchors the work (@sec-feedback-loop): plans are ephemeral,
+but their reasoning deserves to persist.
+
+**Stress-test the shared understanding.** For consequential work, invert the
+interview: have the agent grill *you* — relentlessly, question by question —
+until the plan's assumptions, edge cases, and unstated preferences have been
+forced into words. Where mapping unknowns probes what *you* don't know, grilling
+probes what *the two of you* haven't decided. It converts the tacit into
+context, which is the whole game (@sec-decisions).
+
+**Concentrate review where judgment is owed.** During and after building,
+attention goes to declared points, not everywhere: markers placed in artifacts
+where a genuine human call is needed — taste calls, hard-to-reverse choices,
+deviations from settled convention — with a budget, because a marker on
+everything marks nothing. This is the mechanical form of the calibrated trust
+of @sec-taste: the agent flags where judgment is owed; the human pays attention
+exactly there.
+
+**Close the loop.** A task's end is a steering moment too: what landed gets
+recorded, what was learned gets distilled, what changed direction gets its
+reason logged. The write-back is itself a move — skipping it is how flywheels
+stop (@sec-feedback-loop).
+
+## Moves compound like context
+
+The deeper property: steering moves are themselves context. Named in the canon
+(@sec-owning-the-context), they become invocable by name — a single word
+summons the whole procedure, for any agent, in any session. The vocabulary
+compounds exactly as conventions do: each named move is a decision about *how to
+work* that no model's competence can supply, because it encodes preference, not
+skill.
+
+And that observation completes the spine's argument. The stack provides
+machinery; the principles govern its context; judgment directs it through named
+moves; the flywheel makes all three compound. What remains is to show the whole
+assembly running in one real system — first-person, dated, and honest about
+what rotted along the way.

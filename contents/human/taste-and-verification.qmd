@@ -1,12 +1,72 @@
-# Taste and Verification
+# Taste and Verification {#sec-taste}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+Every earlier part of this book has quietly deferred a question to this one. The
+flywheel needs an editor (@sec-feedback-loop); the eval's threshold judges a
+rate, not *this* output (@sec-proofs-to-confidence); the selection criterion of
+@sec-decisions presumes someone able to recognize a decision worth recording.
+The deferrals share a shape: at every point where the machinery ends, the same
+faculty is standing there. This chapter names it.
 
-**Covers:** What remains irreducibly human when production is delegated: judgment.
-The bottleneck moves from writing to reviewing — trust calibration, attention
-markers, knowing when "it works" is actually true. Human taste cannot be delegated.
+When production is delegated, what remains is **judgment** — and far from
+shrinking, its share of the work grows. The old era rationed judgment because
+production consumed the hours; an engineer might make a handful of significant
+design calls a week, the rest of the time being implementation. The new era
+inverts the ratio. Production is fast and cheap; nearly every remaining human
+hour is spent deciding — what to build, whether what came back is good, what
+deserves to persist, when to stop. The bottleneck has moved from making to
+judging, and disciplines built for the old bottleneck do not automatically serve
+the new one.
 
-**Purpose:** ground the book against hype — if attention gravitates away from code,
-this is where it lands, and it is a skill to be engineered like any other.
+## Two faculties
+
+The judgment work splits into a checkable half and an uncheckable one, and
+conflating them is the era's characteristic quality failure.
+
+**Verification** asks: *is it right?* Does it run, pass, satisfy the stated
+constraints? The machinery of @sec-proofs-to-confidence carries most of this
+weight — loops, gates, evals — and the human's verification role is largely
+architectural: deciding what the gates *are*, and refusing to accept "looks
+done" where "demonstrated done" is available. Verify, don't assert; show the
+proof.
+
+**Taste** asks: *is it good?* Is this the right shape for the problem, the
+design that will age well, the paragraph that says the thing? No gate answers
+this, because taste is precisely the judgment that resists specification — the
+residue left after every specifiable criterion has been written down and
+checked. Taste cannot be delegated: not because agents produce nothing tasteful,
+but because *whose* taste governs is constitutive of the work. An artifact
+reflecting no one's taste reflects the training distribution's — competent,
+averaged, and nobody's.
+
+The failure modes are symmetric. All verification and no taste ships work that
+is correct and mediocre. All taste and no verification ships work that is
+elegant and unproven — the vibe-approved change that fails in production. The
+practitioner's skill is knowing which faculty a given moment requires.
+
+## Judgment under delegation
+
+Three disciplines keep judgment functioning at the new bottleneck's pace.
+
+**Calibrated trust.** Reviewing everything reproduces the old bottleneck;
+reviewing nothing abdicates. Trust is allocated like any scarce resource —
+proportional to the cost of being wrong and inversely to the checkability of the
+work. The mechanically verifiable earns light review plus strong gates; the
+hard-to-reverse and the taste-laden earn full attention. The allocation itself
+is a decision worth recording (@sec-decisions).
+
+**Concentrated attention.** Judgment spread thin is judgment spent badly. The
+practices that work concentrate it at declared points: plans approved before
+work begins, attention markers flagging the few spots in an artifact that
+genuinely need a human call, review at boundaries rather than over shoulders.
+The steering chapter gives these their forms (@sec-steering).
+
+**Maintained taste.** The uncomfortable one. Taste was a by-product of the old
+era's production grind — thousands of hours inside code built the instincts that
+now judge it. Delegate all production and the by-product stops flowing.
+Sustaining taste under delegation requires deliberate contact with the material:
+reading deeply what the agent wrote, occasionally building by hand, staying
+close enough to the medium that your judgments remain *yours*. What exactly to
+practice is personal; *that* it needs practicing is not.
+
+Judgment, then, is the human role's substance. Its instruments — the concrete
+moves by which judgment steers the machinery — are the next chapter's business.

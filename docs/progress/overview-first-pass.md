@@ -22,17 +22,17 @@ bind every chapter; this tracker never restates them.
   - [x] `contents/anatomy/harness.qmd`
   - [x] `contents/anatomy/artifact.qmd`
   - [x] `contents/anatomy/feedback-loop.qmd` (Mermaid flywheel)
-- [ ] **M3 — Part III: Old Principles, New Primitives** — SHA: _
-  - [ ] `contents/principles/ssot.qmd`
-  - [ ] `contents/principles/owning-the-context.qmd` (Mermaid DIP arrows)
-  - [ ] `contents/principles/decisions-not-competence.qmd`
-  - [ ] `contents/principles/deep-modules.qmd`
-  - [ ] `contents/principles/context-economics.qmd` (Mermaid hierarchy)
-  - [ ] `contents/principles/determinism-boundary.qmd`
-  - [ ] `contents/principles/proofs-to-confidence.qmd`
-  - [ ] `contents/principles/agent-experience.qmd`
-  - [ ] `contents/principles/conways-law.qmd`
-  - [ ] `contents/principles/aging-gradients.qmd`
+- [x] **M3 — Part III: Old Principles, New Primitives** — SHAs: `4563363` (III.1–5), `4933c62` (III.6–10)
+  - [x] `contents/principles/ssot.qmd`
+  - [x] `contents/principles/owning-the-context.qmd` (Mermaid DIP arrows)
+  - [x] `contents/principles/decisions-not-competence.qmd`
+  - [x] `contents/principles/deep-modules.qmd`
+  - [x] `contents/principles/context-economics.qmd` (Mermaid hierarchy)
+  - [x] `contents/principles/determinism-boundary.qmd`
+  - [x] `contents/principles/proofs-to-confidence.qmd`
+  - [x] `contents/principles/agent-experience.qmd`
+  - [x] `contents/principles/conways-law.qmd`
+  - [x] `contents/principles/aging-gradients.qmd`
 - [ ] **M4 — Part IV: The Human Role** — SHA: _
   - [ ] `contents/human/taste-and-verification.qmd`
   - [ ] `contents/human/steering.qmd`
@@ -42,8 +42,8 @@ bind every chapter; this tracker never restates them.
 
 ## Now / Next
 
-- **Now:** M3 — Part III: Principles (III.1–III.5, then III.6–III.10).
-- **Next:** M4 — Part IV: The Human Role.
+- **Now:** M4 — Part IV: The Human Role.
+- **Next:** M5 — Case Study, then M6 publish.
 
 ## Confirmed contracts
 
@@ -87,3 +87,14 @@ from the approved outline land here the moment they're made.
 - 2026-08-07 — (M2) Framed the flywheel's distillation step as *editorial, not
   mechanical* — bridging directly into Part III/IV themes of judgment. Reason:
   keeps the anatomy honest about where automation ends.
+- 2026-08-07 — (M3) Made "rot by improvement" a named phenomenon in *Aging
+  Gradients* (competence-context aged by model progress, not world change).
+  Reason: it is the era's genuinely novel maintenance driver and deserved a term.
+- 2026-08-07 — (M3) In *Proofs to Confidence*, added "confidence decays" as the
+  structural contrast with old-era proofs (evals expire when the model behind them
+  changes). Reason: uncovered while writing; it is the sharpest single difference
+  between the two verification regimes.
+- 2026-08-07 — (M3) Closed *Determinism Boundary* with "verification strategy and
+  architecture turn out to be the same decision" — an explicit bridge tying III.6
+  and III.7 together. Reason: the two chapters were drafted as siblings and the
+  dependency deserved to be stated, not implied.
