@@ -1,12 +1,63 @@
-# Testing → From Proofs to Confidence
+# Testing → From Proofs to Confidence {#sec-proofs-to-confidence}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+The old era's verification rested on a quiet assumption so universal it was
+rarely stated: *running the same code on the same input yields the same result.*
+Every practice downstream — unit tests, regression suites, reproducible builds,
+bisecting — is that assumption industrialized. A passing test was a small proof,
+and a suite of them accumulated into justified confidence that would hold until
+the code changed.
 
-**Covers:** When the core component is stochastic, correctness proofs give way to
-statistical confidence: evals for context, gate suites for artifacts, tight
-iterate-and-verify loops as the everyday discipline.
+The stochastic core (@sec-model) removes the assumption. A prompt that worked
+may work differently today; a model upgrade shifts behavior wholesale with no
+diff to review. Nothing about the old discipline's *goals* changes — catching
+regressions, building trust, making change safe. What changes is the epistemology:
+**where determinism gave proofs, stochasticity gives statistical confidence**,
+and the practices must be rebuilt on distributions rather than assertions.
 
-**Purpose:** the verification chapter — what "it works" even means now, and the
-bridge to Part IV's human-judgment material.
+## The new instruments
+
+**Evals are the unit tests of context.** An eval runs a task many times against
+defined success criteria and reports a rate, not a verdict. The mental shift is
+from "does it pass?" to "how often, and is that rate stable?" — with a threshold
+standing where the green checkmark stood. Everything else transposes recognizably:
+a regression eval pins the behavior a context change must not break; a model
+upgrade triggers the whole eval suite exactly as a dependency bump triggers CI.
+Context changes deserve this machinery because context is code now — a reworded
+instruction is a deploy, and deploys without tests are how the old era learned
+its lessons.
+
+**The loop is the everyday instrument.** Statistical machinery is for what ships.
+The working session has a cheaper verifier: the iterate-and-verify loop
+(@sec-harness) — act, observe, correct, again. Verification folded into every
+step means a stochastic step no longer needs to be *right*, only *checkable*: the
+agent runs the test, reads the failure, retries. Tight loops convert per-step
+variance into end-state reliability — which is why "make it checkable" (fast
+tests, observable outputs, clear done-criteria) is now a context-authoring
+concern, not just an engineering nicety.
+
+**Gates carry the meaning of "verified."** Deterministic components keep their
+proofs (@sec-determinism-boundary); stochastic ones bring rates; integration
+brings live checks against real services. A *gate suite* — the defined set of
+checks a change must clear, hermetic and non-hermetic alike — is the composite
+answer to "does it work?", and drawing its membership is a decision worth
+recording (@sec-decisions).
+
+## Confidence decays
+
+One property separates the new regime most sharply from the old: a proof, once
+obtained, held until the code changed. Statistical confidence decays on its own —
+the model behind an eval score changes on a vendor's schedule, and last quarter's
+95% describes a component that no longer exists. Verification becomes less like
+a wall built once and more like a garden: standing evals re-run on upgrades,
+spot checks on what matters, suspicion of any number nobody has reproduced
+lately.
+
+That standing burden is also self-inflicted in direct proportion to where the
+determinism boundary was drawn. Everything on the deterministic side still
+enjoys proofs — cheap, permanent, automatic. The narrower the stochastic core,
+the smaller the surface requiring perpetual statistical patrol. Verification
+strategy and architecture turn out to be the same decision.
+
+And when every instrument has reported — rates, loops, gates — a residue of
+judgment remains: is *this particular output* actually good? No threshold answers
+that. The chapters on the human role take it from here (@sec-taste).

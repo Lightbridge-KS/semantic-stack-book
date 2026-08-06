@@ -1,12 +1,64 @@
-# Separation of Concerns → The Determinism Boundary
+# Separation of Concerns → The Determinism Boundary {#sec-determinism-boundary}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+Separation of concerns is the old era's most portable instinct: parts of a system
+that change for different reasons, or answer to different masters, belong behind
+different boundaries. Layered architectures, isolated side effects,
+pure functions at the core — every incarnation draws a line between things that
+must not be reasoned about together.
 
-**Covers:** For every system: decide explicitly where intelligence lives. Tools an
-agent drives stay deterministic and testable; when the LLM is the feature, wrap it
-in a deterministic shell — stable I/O contract, mockable seam, pinned parameters.
+The new era adds a concern-pair sharper than any before it: **deterministic
+versus stochastic**. One side is the familiar world — same input, same output,
+testable by assertion. The other side is the model: powerful, adaptive, and
+incapable of exact repetition (@sec-model). Mixing the two freely produces
+systems that can be neither tested like software nor evaluated like models. So
+the transposed principle: *for every system, decide explicitly where the
+intelligence lives, and draw the boundary there.*
 
-**Purpose:** the design rule for the *artifacts* the collaboration produces —
-pivoting the part from authoring context to building systems.
+## Which side of the line?
+
+The decision has two clean resolutions, one for each direction of the
+@sec-artifact question — is the artifact driven by intelligence, or does it
+contain it?
+
+**Intelligence outside: the deterministic tool.** When an agent drives an
+artifact — a CLI, a script, an API — keep the artifact fully deterministic. The
+agent supplies all judgment at call time; the tool supplies reliable mechanism.
+This division plays to both parties' strengths: the tool is testable with the
+old era's entire arsenal, and the agent gets what @sec-agent-experience will
+call a good surface — stable behavior it can predict, branch on, and retry. The
+temptation to resist is sprinkling "smartness" into the tool: heuristics,
+fuzzy matching, guessed intent. Every such sprinkle makes the tool harder to
+test *and* harder for the agent to trust — the reasoning now happens on both
+sides of the call, coordinated by hope.
+
+**Intelligence inside: the deterministic shell.** Sometimes the model *is* the
+feature — summarization, extraction, judgment at scale. Embed it, but wrap the
+stochastic core in a shell that presents deterministically to everything
+downstream: a stable I/O contract with structured, validated output; the model
+call isolated behind one mockable seam, so the rest of the system tests without
+it; model and parameters pinned where reproducibility matters, so behavior
+changes by decision rather than drift. Inside the shell, variance; at the
+boundary, a contract. Downstream code neither knows nor cares that judgment
+happened within.
+
+## The boundary is where verification changes regime
+
+The deeper reason to draw the line explicitly: testing discipline differs on the
+two sides, and the boundary is precisely where the regime switches. Deterministic
+components keep their proofs — unit tests, types, assertions, the full inheritance.
+Stochastic components need the statistical machinery of the next chapter — evals,
+distributions, thresholds. A system that never drew the boundary cannot say
+which regime applies where, and typically ends up applying neither: the
+deterministic parts untested because "the AI part makes it flaky anyway," the
+model unevaluated because "the tests pass."
+
+Drawn well, the boundary also localizes churn. Models improve generation by
+generation; a system whose intelligence sits behind one seam upgrades by swapping
+what's behind the seam and re-running its evals. A system with model calls
+smeared through every layer re-litigates each upgrade everywhere. This is
+separation of concerns doing exactly what it has always done — confining change
+— applied to the most change-prone component the industry has ever shipped.
+
+The rule fits in a sentence: **be deliberate about which side of the line each
+piece lives on, and never let the line go undrawn.** How to verify the stochastic
+side is the business of the chapter that follows.

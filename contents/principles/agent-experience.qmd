@@ -1,14 +1,62 @@
-# Interface Design → The Agent as First-Class User
+# Interface Design → The Agent as First-Class User {#sec-agent-experience}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+Interface craft has always been audience craft. User experience taught the old
+era to design for humans who don't read manuals; developer experience taught it
+to design for busy programmers who judge a library by its first fifteen minutes.
+Each discipline began the same way: taking a previously incidental audience
+seriously.
 
-**Covers:** Every surface — CLI, API, config, error message — now has an agent
-audience: a capable but forgetful reasoner with finite context. Self-documenting
-specs, token-economical output, errors that teach the next move. Agent experience
-(AX) as a discipline beside UX and DX.
+The new audience is the agent. Every surface in a working system — CLI, API,
+configuration, log output, error message — is now read and operated by a model
+at least as often as by a person. Yet most surfaces were designed as if the
+agent were an unusually fast human, which it is not. **Agent experience (AX)**
+is the discipline of designing for what it actually is: a capable but forgetful
+reasoner — text-only, arriving with no memory of previous sessions, paying for
+every token it reads, and unable to ask a colleague at the next desk.
 
-**Purpose:** extend interface craft to the new user type; the mirror of the deep-
-modules chapter (that one designs context *for* agents; this one designs artifacts
-agents *operate*).
+## Designing for the forgetful reasoner
+
+Each trait of that reader converts into a design rule.
+
+**Self-documenting surfaces.** The agent's manual is whatever the surface itself
+says: `--help` text, schemas, docstrings, error output. If the knowledge needed
+to use a tool correctly lives in a wiki the agent never sees, the tool will be
+used incorrectly with confidence. The surface must carry its own spec — and that
+spec doubles as decision-context loaded lazily (@sec-context-economics), exactly
+where a description-as-interface belongs (@sec-deep-modules).
+
+**Token-economical output.** Every line a tool prints lands in the context
+window and dilutes it (@sec-semantic-context). The five-hundred-line dump that a
+human would scroll past, the agent must *read*. Good AX output is high-signal by
+default — summaries with a way to drill down, progress without spam, raw firehoses
+behind an explicit flag.
+
+**Errors that teach the next move.** A human meeting a cryptic error opens a
+search engine; an agent meeting one guesses. The best surfaces convert failure
+into instruction: what went wrong, what was expected, what to try. An error
+message is a prompt — it will be continued by a language model, and it should be
+written knowing that.
+
+**Stable, machine-legible outcomes.** The agent branches on what it can parse:
+exit codes, structured output, consistent formats. Ambiguous success — the
+command that prints a warning and returns zero — corrupts the loop's feedback
+signal (@sec-proofs-to-confidence). Determinism at the surface
+(@sec-determinism-boundary) is what makes the agent's retries meaningful.
+
+## One surface, both audiences
+
+The claim from @sec-artifact sharpens into this chapter's central observation:
+these rules are not a parallel spec for robots. They are the old virtues of good
+interface design — clarity, economy, helpful failure — enforced by a user who
+cannot compensate for their absence. The human user *forgives*: fills gaps from
+memory, infers intent, works around the undocumented flag. The agent forgives
+nothing silently — it either finds the affordance or fails in ways you get to
+debug later. Designing for the unforgiving reader raises the surface for
+everyone; the README precise enough for an agent is the one a new teammate
+thanks you for.
+
+The mirror with @sec-deep-modules completes the part's second movement. That
+chapter designed context *for* agents to consume; this one designs artifacts
+*for* agents to operate. Between them sits the same figure — the forgetful,
+text-only reasoner — as the era's new design persona. What remains for Part III
+is reflection: what your accumulated setup reveals about you, and how it ages.

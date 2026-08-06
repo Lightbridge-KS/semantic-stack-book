@@ -1,12 +1,71 @@
-# Software Rot → Aging Gradients
+# Software Rot → Aging Gradients {#sec-aging-gradients}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+Software rots without changing. The code stands still while its world moves —
+dependencies shift, platforms evolve, assumptions silently expire — and one day
+the untouched program no longer runs, or worse, runs wrongly. The old era's
+answer was maintenance as a first-class activity: dependency updates, deprecation
+cycles, the standing suspicion of anything long unexamined.
 
-**Covers:** Context ages non-uniformly: concept-context survives model upgrades,
-reference-context rots fastest, contract-context holds until renegotiated. Model
-releases as scheduled erosion events; pruning as a first-class maintenance activity.
+Context rots the same way, with the same silence and one extra twist. The world
+that moves out from under a piece of context is, largely, *the model* — and the
+model turns over faster than any platform the old era maintained against. But the
+rot is not uniform. Different kinds of context age at structurally different
+rates, and knowing the gradient is what makes maintenance tractable.
 
-**Purpose:** the closing discipline — maintenance over time, and a self-referential
-note on how this book itself is structured to survive its own subject matter.
+## The gradient
+
+Classify context by *which deficit it compensates for*, and its aging follows.
+
+**Concept-context ages slowest.** Framings, principles, vocabulary — the reasons
+behind a design, a domain's ubiquitous language [@evans2003], the criteria for
+"done." These compensate for no deficit at all; they record *meaning*, and
+meaning outlives models. A well-written design rationale from years ago is still
+true. This book's own spine bets on that.
+
+**Contract-context holds until renegotiated.** Conventions, workflows, chosen
+standards — decision-context in the sense of @sec-decisions. It does not erode
+with model progress (no future model learns *your* coverage threshold), but it
+expires abruptly the day you decide differently. Its maintenance is not
+refreshing but *reconciling*: when the decision changes, the canon must change
+the same day, or the old contract keeps governing agents with full authority
+(@sec-ssot).
+
+**Reference-context rots fastest.** API surfaces, tool versions, model names,
+prices, workarounds for current limitations — compensation for the model's
+knowledge cutoff and the world's churn. Useful today, misleading in months.
+It demands the discipline of perishables: date it on arrival, quarantine it from
+the slow-aging spine, and prefer teaching the agent to look facts up over
+transcribing them.
+
+The gradient also explains a phenomenon unique to this era: **rot by
+improvement**. Competence-context — the scaffolding, the how-to-reason crutches —
+is aged not by the world changing but by the model getting *better*. Each
+release converts some of it from helpful to condescending to actively limiting,
+like training wheels on a rider who has learned. Its expiry is not a defect; it
+was born depreciating (@sec-decisions).
+
+## Maintenance, transposed
+
+Three practices follow, each an old friend in new clothes.
+
+**Model releases are scheduled erosion events.** The old era audited on
+dependency bumps; the new era audits on model upgrades — re-run the evals
+(@sec-proofs-to-confidence), and ask of the fastest-aging layers: what did this
+release obsolete?
+
+**Pruning is a first-class act.** Deletion improves context more often than it
+improves code, because stale context has negative value (@sec-semantic-context)
+— it actively steers wrong. The hotter the layer, the higher the bar
+(@sec-context-economics): a resident line earns its residency perpetually or
+loses it. Archive rather than destroy — history has concept-value — but get it
+out of the window.
+
+**Structure by lifecycle.** Never shelve fast-aging reference beside slow-aging
+concept; mixed shelves rot at the rate of their fastest occupant while wearing
+the authority of their slowest. Repo memory that separates settled design from
+live progress from dated reference is applying the gradient in its architecture.
+
+And with that, the transposition table is complete — ten principles, each
+recognizable, none unchanged. The pattern that emerges across them is the
+subject of the book's remaining question: in a machinery this capable, what
+exactly is left for the human? The answer is not "less than before."

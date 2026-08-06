@@ -1,12 +1,64 @@
-# Conway's Law → Your Context Mirrors Your Mind
+# Conway's Law → Your Context Mirrors Your Mind {#sec-conways-law}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+Conway's observation was about organizations: a system's design copies the
+communication structure of the organization that produced it [@conway1968]. Teams
+that don't talk ship components that don't integrate; the org chart leaks into
+the architecture whether anyone intends it or not. The law's force was never
+prescriptive — it is a statement about what *inevitably happens*, useful because
+knowing the mirror exists lets you read it, and occasionally arrange it on
+purpose.
 
-**Covers:** The context architecture you build inevitably reflects how you think and
-delegate — subagent design is org design, a docs tree is a communication structure.
-Readable in both directions: audit an agent setup and you meet its author.
+Transpose the producing organization. A personal semantic stack — instructions,
+skills, subagents, docs trees, permission boundaries — is produced by an
+organization of one human (plus the agents they configure). The law follows: **a
+context architecture copies the thought and delegation structure of the person
+who built it.** The mirror is unusually faithful, because nothing dilutes it — no
+committees, no legacy teams, no compromise between departments. Every boundary in
+the setup is a boundary someone actually drew.
 
-**Purpose:** the diagnostic lens — turns the whole part around and lets the reader
-critique their own setup.
+## Reading the mirror
+
+Walk through a working setup and the author appears.
+
+What is *eagerly resident* (@sec-context-economics) is what they consider
+foundational — the conventions they refuse to renegotiate per session. The
+*skill inventory* maps the procedures they perform often enough to have opinions
+about, and its gaps map what they improvise. *Subagent design* is org design in
+miniature: what gets delegated whole, what stays under direct supervision, and
+how much autonomy each role receives — the same calls a manager makes, made in
+configuration. *Permission boundaries* encode their trust model; *docs trees*
+encode how they believe knowledge should flow between sessions, which is to say,
+between their past and future selves. Even absences speak: the missing progress
+tracker, the empty glossary — unheld structure, invisible until the mirror shows
+it.
+
+This is why inheriting another person's agent configuration feels like wearing
+their clothes. Nothing is *wrong*, yet every fold sits oddly — the delegation
+boundaries assume a different tolerance for surprise, the resident context
+assumes priorities that aren't yours. Context is personal in the strict sense:
+shaped to a particular mind, one decision at a time (@sec-decisions).
+
+## Working the mirror
+
+The law's practical value runs in both directions.
+
+**Diagnosis.** When collaboration with an agent consistently fails somewhere,
+look for the missing communication structure. Agents that repeatedly
+misunderstand a domain reveal a glossary that lives only in your head. Sessions
+that begin with the same re-explanation reveal a flywheel write that never
+happened (@sec-feedback-loop). The recurring friction is rarely random — it
+traces a structure you haven't built, just as integration failures trace teams
+that never talked.
+
+**Deliberate design.** The old era learned to invert the law — restructure the
+org to get the architecture you want. The transposition: restructure your
+context to get the *collaboration* you want. Want reliable delegation of a
+workflow? Give it a skill — a real communication channel with a contract, not
+session-by-session verbal instruction. Want an agent to respect a boundary?
+Draw it in configuration, where it binds, rather than in per-session reminders,
+where it decays.
+
+The mirror grants one more thing: an honest audit. The setup cannot flatter.
+What it shows — hoarded delegation, contradictory conventions, structure for
+work you no longer do — is what is actually there. That last observation, stale
+structure faithfully preserved, is the opening problem of the next chapter.
