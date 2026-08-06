@@ -1,15 +1,69 @@
-# History Rhymes
+# History Rhymes {#sec-history-rhymes}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+Every generation of software engineering believes its revolution is total. Every
+generation is wrong in the same way: the *machinery* is replaced; the *principles*
+are transposed.
 
-**Covers:** The lineage of the shift — from humans writing code that becomes binary,
-through successive re-locations of human effort (assembly → high-level languages →
-frameworks → Software 1.0/2.0/3.0), to the present: human and agent co-producing
-artifacts. Prior art credited: Karpathy's Software 3.0 framing, Ousterhout's design
-philosophy.
+Consider the lineage. Assembly programmers hand-allocated registers until compilers
+took that burden — and the discipline of structured programming emerged to govern
+the new freedom. Objects and modules replaced global soup — and information hiding,
+articulated decades earlier, became the governing idea of interface design. The web
+replaced desktop toolkits, frameworks replaced hand-rolled servers — and separation
+of concerns simply changed clothes: model–view–controller, then components, then
+services. At each step, what a human did all day changed profoundly. What made the
+work *good* barely changed at all.
 
-**Purpose:** establish the book's method — every era's "revolution" preserved the
-old principles under new names. The reader should finish expecting transposition,
-not replacement.
+Brooks gave this stability a name [@brooks1987]: software has *essential*
+complexity — the irreducible difficulty of deciding what a system should do and
+holding its parts coherent — and *accidental* complexity, the difficulty imposed by
+our current tools. Revolutions attack the accident. The essence survives every one
+of them, and the principles of good engineering are, almost by definition,
+principles about the essence. That is why they keep resurfacing: they were never
+about the tools.
+
+## Three regimes of software
+
+Karpathy's framing is a useful map of the present transition [@karpathy2017;
+@karpathy2025]. **Software 1.0** is code written by humans — explicit logic, the
+regime of everything above. **Software 2.0** is behavior learned from data — the
+weights of a neural network, "written" by an optimizer against a dataset, readable
+by no one. **Software 3.0** is behavior specified in natural language — prompts and
+context, consumed by a model that supplies the competence.
+
+| Regime | Artifact | Author | The scarce skill |
+|---|---|---|---|
+| 1.0 | Source code | Human | Translating intent into logic |
+| 2.0 | Model weights | Optimizer + data | Curating data and objectives |
+| 3.0 | Semantic context | Human + agent | Authoring intent itself |
+
+: Three regimes of software {#tbl-regimes}
+
+The regimes stack rather than replace. A modern system contains all three: 1.0 code
+at the deterministic edges, 2.0 weights at the core, 3.0 context binding a
+collaboration together. What shifts is where the *human* spends attention — the
+subject of @sec-attention.
+
+## An older rhyme
+
+The deepest precedent is older than any of this. In 1984, Knuth argued that a
+program should be written primarily *for humans to read*, as literature — code and
+explanation woven into one artifact, with the machine-readable form extracted from
+it [@knuth1984]. Literate programming never conquered mainstream practice; the
+economics were wrong. A second reader intelligent enough to benefit from the prose
+was too expensive. That reader now exists, is tireless, and bills by the token.
+Semantic context — instructions, conventions, design docs, skills — is literate
+programming's wager finally paying out: the explanation *is* the program, and the
+machine consumes it directly.
+
+## The method of this book
+
+This history sets the method for everything that follows. Faced with a new
+primitive — a context file, a skill, a subagent, a harness — the productive
+question is rarely "what brand-new theory governs this?" It is: *which old
+principle is this the new clothing of?* The question has a good track record.
+It also has a failure mode: forcing rhymes that are not there. Where the mapping is
+genuine, this book presses it hard. Where the new layer is genuinely new — a
+stochastic core, a second attention budget — it says so plainly.
+
+The reader should finish this book expecting transposition, not replacement — and
+equipped to perform the transposition themselves when the next primitive arrives.

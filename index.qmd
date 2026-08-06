@@ -1,26 +1,52 @@
 # Preface {.unnumbered}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
-
-The way humans build software is changing shape. The old machinery — a human
-translating requirements into code, code compiling into a binary — has grown a new
-layer. Today a human authors *semantic context* in collaboration with an AI agent,
-steers that agent through the mechanisms a harness provides, and the collaboration
-produces code, documents, protocols — and more context.
+The way software gets made has grown a new layer. For seventy years the essential
+act was translation: a human turned requirements into code, and code compiled into
+something that ran. That act has not disappeared — but it is no longer where the
+scarce human attention goes. Today an engineer authors *semantic context* in
+collaboration with an AI agent, steers that agent through the mechanisms a harness
+provides, and the collaboration produces code, documents, protocols — and more
+context. The artifact is still the point. The path to it has changed shape.
 
 This book names the components of that new machinery — the **semantic stack** — and
-argues one thesis: the durable principles of the practice of programming did not die
-with the old machinery. They survive, transposed into new primitives. Single source
-of truth, dependency inversion, deep modules, memory hierarchy, separation of
-concerns — each reappears, recognizable, in how we author context and steer agents.
+argues one thesis:
 
-History often rhymes. This book is about learning the new verse from the old one.
+> The durable principles of the practice of programming did not die with the old
+> machinery. They survive, transposed into new primitives.
 
-**Who this book is for.** Two audiences, one surface: humans who engineer with AI
-agents, and the agents themselves — this book is written to be loaded as context as
-much as read on a screen.
+Single source of truth, dependency inversion, DRY, deep modules, memory hierarchy,
+separation of concerns, Conway's law — each reappears, recognizable, in how we
+author context and steer agents. History often rhymes. This book is about learning
+the new verse from the old one.
 
-**How this book was written.** With the workflow it describes, and it says so where
-it matters.
+## How this book is organized {.unnumbered}
+
+**Part I — The Shift** locates the change precisely: not in what gets produced, but
+in where human attention gravitates.
+
+**Part II — Anatomy** lays out the stack itself: semantic context, the model, the
+harness, the artifact, and the feedback loop that ties them into a system that
+compounds.
+
+**Part III — Old Principles, New Primitives** is the thesis in action: ten
+inherited principles, each restated in the new primitives, one chapter apiece.
+
+**Part IV — The Human Role** asks what remains irreducibly human when production is
+delegated — and answers: judgment, exercised through concrete steering moves.
+
+**Part V — Case Study** cashes the claims in one working system, first-person and
+dated, so the perishable material stays quarantined from the conceptual spine.
+
+## Who this book is for {.unnumbered}
+
+Two audiences, one surface. Humans who engineer with AI agents and want a
+principled frame rather than a tool tour. And AI agents themselves — each chapter
+is written to be self-contained enough that an agent given it cold, as context, can
+still carry its meaning into action.
+
+## How this book was written {.unnumbered}
+
+With the workflow it describes: a human authoring context and steering; an agent
+drafting; the human exercising taste. Where that process shaped the content in some
+notable way, the book says so. The full decision log lives in the book's public
+repository.

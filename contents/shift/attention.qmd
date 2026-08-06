@@ -1,14 +1,69 @@
-# Where Attention Gravitates
+# Where Attention Gravitates {#sec-attention}
 
-::: {.callout-note appearance="simple"}
-Draft stub — outline settled 2026-08-07; prose not yet written.
-:::
+Locating a paradigm shift is a matter of finding what actually moved. In this one,
+the artifacts look familiar — repositories, services, documents — and the
+programming languages are the ones we already had. What moved is quieter and more
+consequential: **where scarce human attention goes**.
 
-**Covers:** The paradigm shift located precisely: not in what gets produced but in
-where *human attention* goes. Old way — translating requirements into code. New way —
-authoring semantic context and steering agents through harness mechanisms. Two scarce
-attention budgets now exist: the human's and the model's (the context window), and
-engineering discipline manages both.
+In the old way, attention lived inside the translation act. An engineer held
+requirements in mind and spent the day converting them into logic: naming,
+structuring, debugging — thinking *through* code. Design happened, but it happened
+largely in service of the translation, and it competed for the same hours.
 
-**Purpose:** define the book's unit of economics — attention — which Part III's
-principles repeatedly optimize.
+In the new way, the translation is delegated. Attention relocates to two
+activities that used to be squeezed into the margins:
+
+- **Authoring context** — writing down, once and canonically, the conventions,
+  constraints, vocabulary, and taste that were previously trapped in the
+  engineer's head, so that an agent can act as an extension of that head.
+- **Steering** — directing the work through the mechanisms a harness provides:
+  framing the task, approving plans, reviewing, correcting course, deciding what
+  "done" means.
+
+Neither activity is new. What is new is that they are now the *primary* work — the
+place where an hour of human effort changes the outcome most. The translation act
+did not vanish; it became cheap. And when a factor of production becomes cheap, the
+economics of everything around it reorganize.
+
+## Two attention budgets
+
+The new machinery runs on two scarce attention budgets, and engineering discipline
+now means managing both.
+
+The first is the human's — unchanged in size, radically changed in allocation. The
+hours once spent inside the translation now go to context, steering, and judgment.
+A practitioner's leverage is measured less by what they can build directly and more
+by what they can *specify, delegate, and verify*.
+
+The second budget is the model's: the context window. It is not merely a size
+limit. Attention dilutes across everything present — every irrelevant paragraph
+in the window taxes the model's focus on the relevant ones. Filling it is easy;
+filling it *well* is the discipline. What to load eagerly, what to disclose
+progressively, what to leave out because the model already knows it — these are
+resource-allocation decisions, and they have the flavor of an old and well-studied
+problem: the memory hierarchy (@sec-context-economics).
+
+The two budgets trade against each other. An hour invested in a well-crafted,
+reusable piece of context saves tokens and steering in every future session that
+loads it; a bloated context wastes both budgets at once, diluting the model's
+attention today and demanding more human correction tomorrow. This trade — human
+attention now against both attentions later — is the closest thing the new era has
+to a unit of account. The principles in Part III are, almost without exception,
+rules for spending it wisely.
+
+## The seamless manifestation
+
+There is a more personal way to state the shift. The old machinery interposed a
+long translation between a human's intent and its realization — intent had to
+survive the trip through implementation, and much of it didn't. The new machinery
+shortens that trip. Thought written as context becomes behavior within a session;
+conventions written once govern a fleet of future collaborations. Building becomes
+a more seamless manifestation of individual human thought — amplified by a
+collaborator that supplies competence on demand.
+
+That seamlessness is precisely why the remaining human contributions matter more,
+not less. When intent flows this directly into artifacts, unclear intent flows
+just as directly. The quality ceiling of the whole system is set by the clarity of
+what the human writes down and the judgment they apply to what comes back — which
+is why this book spends its final parts there (@sec-taste). First, though, the
+machinery itself needs naming: the anatomy of the semantic stack.

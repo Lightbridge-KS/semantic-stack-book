@@ -10,7 +10,7 @@ bind every chapter; this tracker never restates them.
 
 ## Milestones
 
-- [ ] **M0 — Foundations**: this tracker, `references.bib` (real citations), `README.md` — SHA: _
+- [x] **M0 — Foundations**: this tracker, `references.bib` (real citations), `README.md` — SHA: `1731c0f`
 - [ ] **M1 — Preface + Part I: The Shift** — SHA: _
   - [ ] `index.qmd` (Preface)
   - [ ] `contents/shift/history-rhymes.qmd`
