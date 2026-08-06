@@ -1,0 +1,23 @@
+# The Stack at a Glance
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** The full picture in one chapter: the computing analogy — model ≈
+processor, context ≈ memory, harness ≈ operating system, artifact ≈ output, feedback
+loop ≈ the write-back path — with one diagram the rest of the book keeps pointing
+back to.
+
+```
+            ┌───────────── Harness (OS) ─────────────┐
+            │   ┌─────────┐        ┌─────────┐       │
+ Human ───► │   │ Context │ ─────► │  Model  │       │ ───► Artifact
+ (steers)   │   │ (memory)│        │  (CPU)  │       │   (code/docs/context)
+            │   └────▲────┘        └─────────┘       │         │
+            └────────┼───────────────────────────────┘         │
+                     └────────── feedback ─────────────────────┘
+```
+
+**Purpose:** orientation. A reader who stops here still leaves with the mental
+model; every later chapter zooms into one box of this diagram.

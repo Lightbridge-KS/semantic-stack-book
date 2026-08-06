@@ -1,0 +1,12 @@
+# Memory Hierarchy → Context Economics
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** Eager context is a register, skills are disk, fetched docs are network —
+same cost gradient, same discipline: hot and tiny stays resident, cold and bulky
+loads on demand. Attention dilution as the cost of getting this wrong.
+
+**Purpose:** the performance chapter — *where* context should live along the
+eager/lazy axis, completing the what/how/where triad with the two chapters before it.

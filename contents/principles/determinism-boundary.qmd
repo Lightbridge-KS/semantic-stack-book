@@ -1,0 +1,12 @@
+# Separation of Concerns → The Determinism Boundary
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** For every system: decide explicitly where intelligence lives. Tools an
+agent drives stay deterministic and testable; when the LLM is the feature, wrap it
+in a deterministic shell — stable I/O contract, mockable seam, pinned parameters.
+
+**Purpose:** the design rule for the *artifacts* the collaboration produces —
+pivoting the part from authoring context to building systems.

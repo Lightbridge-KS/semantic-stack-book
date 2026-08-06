@@ -1,0 +1,12 @@
+# Conway's Law → Your Context Mirrors Your Mind
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** The context architecture you build inevitably reflects how you think and
+delegate — subagent design is org design, a docs tree is a communication structure.
+Readable in both directions: audit an agent setup and you meet its author.
+
+**Purpose:** the diagnostic lens — turns the whole part around and lets the reader
+critique their own setup.

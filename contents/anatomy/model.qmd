@@ -1,0 +1,12 @@
+# The Model (the Processor)
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** What lives in weights and only in weights: knowledge, competence,
+personality, a training cutoff. Non-determinism as an intrinsic property, not a
+defect. What you can steer versus what you cannot change.
+
+**Purpose:** define the boundary of what context should *never* re-teach. This
+chapter earns the "decisions, not competence" criterion before Part III uses it.

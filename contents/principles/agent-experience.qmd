@@ -1,0 +1,14 @@
+# Interface Design → The Agent as First-Class User
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** Every surface — CLI, API, config, error message — now has an agent
+audience: a capable but forgetful reasoner with finite context. Self-documenting
+specs, token-economical output, errors that teach the next move. Agent experience
+(AX) as a discipline beside UX and DX.
+
+**Purpose:** extend interface craft to the new user type; the mirror of the deep-
+modules chapter (that one designs context *for* agents; this one designs artifacts
+agents *operate*).

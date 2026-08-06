@@ -1,0 +1,14 @@
+# The Feedback Loop (the Flywheel)
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** The dynamic view: artifacts flowing back into next session's context —
+memory files, docs trees, handoffs, skills distilled from lived sessions. Context
+that writes context. Why a well-run setup *compounds* while an ad-hoc one resets to
+zero every session.
+
+**Purpose:** the part's climax — it converts the static anatomy into a system that
+improves with use, and explains *why* owning the context (Part III) is worth the
+investment.

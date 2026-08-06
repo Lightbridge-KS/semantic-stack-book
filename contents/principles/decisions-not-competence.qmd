@@ -1,0 +1,14 @@
+# DRY → Decisions, Not Competence
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** The selection criterion for every token of context: never restate what
+the model already knows or will know next year. The Bitter Lesson applied to context
+engineering — competence-context gets steamrolled by the next model generation;
+decision-context (your conventions, your domain, your accounts) can never be
+pretrained away.
+
+**Purpose:** the economic argument for what deserves attention. This is the filter
+the reader applies before writing any context at all.

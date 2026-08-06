@@ -1,0 +1,14 @@
+# A Working System
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** The author's real setup as a dated, honest worked example: a
+harness-neutral canonical home for instructions and skills, proxy registries per
+harness, a governed skill taxonomy, repo memory conventions, and the feedback loop
+in daily operation. What worked, what rotted, what got deleted.
+
+**Purpose:** cash the book's claims in a running system — and quarantine everything
+harness-specific and perishable into this one clearly-dated part, so the conceptual
+spine ages well.

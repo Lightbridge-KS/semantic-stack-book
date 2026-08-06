@@ -1,0 +1,53 @@
+project:
+  type: book
+
+book:
+  title: "The Semantic Stack"
+  subtitle: "Principles and Primitives for Engineering with AI Agents"
+  author: "Kittipos Sirivongrungson"
+  date: today
+  repo-url: https://github.com/Lightbridge-KS/semantic-stack-book
+  chapters:
+    - index.qmd
+    - part: "The Shift"
+      chapters:
+        - contents/shift/history-rhymes.qmd
+        - contents/shift/attention.qmd
+    - part: "Anatomy"
+      chapters:
+        - contents/anatomy/stack-at-a-glance.qmd
+        - contents/anatomy/semantic-context.qmd
+        - contents/anatomy/model.qmd
+        - contents/anatomy/harness.qmd
+        - contents/anatomy/artifact.qmd
+        - contents/anatomy/feedback-loop.qmd
+    - part: "Old Principles, New Primitives"
+      chapters:
+        - contents/principles/ssot.qmd
+        - contents/principles/owning-the-context.qmd
+        - contents/principles/decisions-not-competence.qmd
+        - contents/principles/deep-modules.qmd
+        - contents/principles/context-economics.qmd
+        - contents/principles/determinism-boundary.qmd
+        - contents/principles/proofs-to-confidence.qmd
+        - contents/principles/agent-experience.qmd
+        - contents/principles/conways-law.qmd
+        - contents/principles/aging-gradients.qmd
+    - part: "The Human Role"
+      chapters:
+        - contents/human/taste-and-verification.qmd
+        - contents/human/steering.qmd
+    - part: "Case Study"
+      chapters:
+        - contents/case-study/context-castle.qmd
+    - references.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      - cosmo
+      - assets/theme.scss
+    toc: true
+    number-depth: 2

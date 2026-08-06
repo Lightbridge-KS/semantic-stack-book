@@ -1,0 +1,12 @@
+# Software Rot → Aging Gradients
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** Context ages non-uniformly: concept-context survives model upgrades,
+reference-context rots fastest, contract-context holds until renegotiated. Model
+releases as scheduled erosion events; pruning as a first-class maintenance activity.
+
+**Purpose:** the closing discipline — maintenance over time, and a self-referential
+note on how this book itself is structured to survive its own subject matter.

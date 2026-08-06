@@ -1,0 +1,142 @@
+/*-- scss:defaults --*/
+
+// The Semantic Stack — academic warm reading theme
+// Palette: warm paper, sepia ink, terracotta accent
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+// Ink & paper
+$body-bg: #faf6ee;              // warm paper
+$body-color: #3d372f;           // sepia ink
+$headings-color: #2b261f;
+$link-color: #9c4a2f;           // terracotta
+$link-decoration: none;
+
+// Type
+$font-family-base: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+$headings-font-family: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+$font-size-root: 17px;
+$line-height-base: 1.7;
+$headings-font-weight: 600;
+
+// Code
+$code-color: #7a4a35;
+$code-bg: #f3ecdd;
+$code-block-bg: #f5efe3;
+$code-block-border-left: #d9c9a8;
+
+// Surfaces
+$navbar-bg: #f3ecdd;
+$sidebar-bg: #f6f1e6;
+$footer-bg: $body-bg;
+
+/*-- scss:rules --*/
+
+// Reading measure & rhythm
+main.content {
+  max-width: 46rem;
+
+  p {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
+
+// Headings: generous air above, tight below — academic section feel
+h1, h2, h3 {
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin-top: 2.2rem;
+  border-bottom: 1px solid #e3d8c2;
+  padding-bottom: 0.3rem;
+}
+
+// Chapter/part numbers in a quieter tone
+.chapter-number, .header-section-number {
+  color: #a08c6a;
+  font-weight: 400;
+}
+
+// Links: underline only on hover, warm tone
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+// Blockquotes as marginalia-flavored asides
+blockquote {
+  border-left: 3px solid #cfa06a;
+  background: #f6efe1;
+  padding: 0.6rem 1rem;
+  color: #56503f;
+  font-style: italic;
+
+  p { text-align: left; }
+}
+
+// Code blocks: soft parchment card, no harsh contrast
+pre {
+  border: 1px solid #e6dcc6;
+  border-radius: 6px;
+  font-size: 0.85em;
+  line-height: 1.55;
+}
+
+code {
+  border-radius: 4px;
+}
+
+// ASCII diagrams (plain ``` blocks) centered on the page
+pre:not([class]) {
+  background: #f7f2e7;
+}
+
+// Sidebar: quiet, serif book-nav
+.sidebar-navigation {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 0.9rem;
+
+  .sidebar-item-container .active {
+    color: $link-color;
+    font-weight: 600;
+  }
+}
+
+#quarto-margin-sidebar .nav-link {
+  font-family: "Source Sans 3", sans-serif;
+}
+
+// Callouts blend into the paper instead of shouting
+div.callout {
+  border-radius: 6px;
+  background: #f6f1e4;
+}
+
+div.callout-note.callout {
+  border-left-color: #b98d51;
+}
+
+// Tables: horizontal rules only, book style
+.table {
+  --bs-table-bg: transparent;
+
+  thead {
+    border-bottom: 2px solid #3d372f;
+  }
+}
+
+// Title block
+#title-block-header {
+  .title {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .subtitle {
+    color: #6d6250;
+    font-style: italic;
+  }
+}

@@ -1,0 +1,13 @@
+# Dependency Inversion → Owning the Context
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** The central chapter. Stable policy = your thought: conventions, taste,
+vocabulary, invariants. Volatile detail = the harness of the month. Arrows point
+inward: the canonical home is harness-neutral, each harness gets only an adapter.
+When a harness dies you lose an adapter, not your accumulated self.
+
+**Purpose:** the book's thesis stated at full strength — why context authorship is
+an *asset* you own, not configuration you rent.

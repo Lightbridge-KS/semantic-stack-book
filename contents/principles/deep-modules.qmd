@@ -1,0 +1,12 @@
+# Deep Modules → Skills as Information Hiding
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** A skill is Ousterhout's deep module reborn: name + one-line description
+as the narrow interface, the full procedure hidden until triggered. Writing
+descriptions as interface design for a forgetful, text-only reader.
+
+**Purpose:** the craft chapter — *how* to package procedural context once the
+previous chapter has decided it deserves to exist.

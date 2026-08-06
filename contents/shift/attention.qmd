@@ -1,0 +1,14 @@
+# Where Attention Gravitates
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** The paradigm shift located precisely: not in what gets produced but in
+where *human attention* goes. Old way — translating requirements into code. New way —
+authoring semantic context and steering agents through harness mechanisms. Two scarce
+attention budgets now exist: the human's and the model's (the context window), and
+engineering discipline manages both.
+
+**Purpose:** define the book's unit of economics — attention — which Part III's
+principles repeatedly optimize.

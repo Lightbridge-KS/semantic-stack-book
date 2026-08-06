@@ -1,0 +1,13 @@
+# Steering Moves
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** The named moves of collaboration — mapping unknown unknowns before
+planning, reshaping a request into an approved plan, stress-testing shared
+understanding through relentless interview. Framing work *before* building as the
+human's highest-leverage act.
+
+**Purpose:** the practice chapter for Part IV — judgment (previous chapter) applied
+through concrete, repeatable moves.

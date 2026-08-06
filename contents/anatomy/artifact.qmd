@@ -1,0 +1,12 @@
+# The Artifact (the Output)
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** Widening "software" to *value-bearing artifact*: code, but also
+protocols, procedures, documents — and context itself. Every artifact now has two
+audiences, human and agent, and one surface.
+
+**Purpose:** break the code-centric habit. Once context is recognized as a
+legitimate output, the feedback chapter becomes obvious rather than surprising.

@@ -1,0 +1,12 @@
+# Taste and Verification
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** What remains irreducibly human when production is delegated: judgment.
+The bottleneck moves from writing to reviewing — trust calibration, attention
+markers, knowing when "it works" is actually true. Human taste cannot be delegated.
+
+**Purpose:** ground the book against hype — if attention gravitates away from code,
+this is where it lands, and it is a skill to be engineered like any other.

@@ -1,0 +1,26 @@
+# Preface {.unnumbered}
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+The way humans build software is changing shape. The old machinery — a human
+translating requirements into code, code compiling into a binary — has grown a new
+layer. Today a human authors *semantic context* in collaboration with an AI agent,
+steers that agent through the mechanisms a harness provides, and the collaboration
+produces code, documents, protocols — and more context.
+
+This book names the components of that new machinery — the **semantic stack** — and
+argues one thesis: the durable principles of the practice of programming did not die
+with the old machinery. They survive, transposed into new primitives. Single source
+of truth, dependency inversion, deep modules, memory hierarchy, separation of
+concerns — each reappears, recognizable, in how we author context and steer agents.
+
+History often rhymes. This book is about learning the new verse from the old one.
+
+**Who this book is for.** Two audiences, one surface: humans who engineer with AI
+agents, and the agents themselves — this book is written to be loaded as context as
+much as read on a screen.
+
+**How this book was written.** With the workflow it describes, and it says so where
+it matters.

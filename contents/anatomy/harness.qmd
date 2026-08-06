@@ -1,0 +1,14 @@
+# The Harness (the Operating System)
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** The agentic loop plus everything around it: tool mediation, permissions,
+subagents, plan mode, scheduling, memory persistence. What it actually grants the
+model — **actuation** (thought becomes effect), **iteration** (outcomes get verified
+and retried), **persistence** (state outlives the window).
+
+**Purpose:** name the volatile layer. The reader must see the harness as replaceable
+infrastructure — this sets up the dependency-inversion chapter as a payoff, not an
+assertion.

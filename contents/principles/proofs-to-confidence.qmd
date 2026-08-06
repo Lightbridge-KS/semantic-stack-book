@@ -1,0 +1,12 @@
+# Testing → From Proofs to Confidence
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** When the core component is stochastic, correctness proofs give way to
+statistical confidence: evals for context, gate suites for artifacts, tight
+iterate-and-verify loops as the everyday discipline.
+
+**Purpose:** the verification chapter — what "it works" even means now, and the
+bridge to Part IV's human-judgment material.

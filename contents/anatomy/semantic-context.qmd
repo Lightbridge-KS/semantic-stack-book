@@ -1,0 +1,14 @@
+# Semantic Context (the Memory)
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** Everything the model sees, taxonomized along two axes: **arrival time**
+(eager — system prompt, project instructions, session-start hooks — versus lazy —
+skill bodies, tool results, fetched docs) and **ownership** (vendor / harness / user /
+project / conversation). Progressive disclosure as the core mechanism; the context
+window as a scarce, diluting resource.
+
+**Purpose:** elevate context from "prompt text" to an engineered artifact with
+structure, lifecycle, and economics — the thing this whole book is about authoring.

@@ -1,0 +1,12 @@
+# Single Source of Truth → Canonical Homes and Proxies
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** One governed home per piece of context; every harness-visible location a
+pure proxy (symlinks, `dist/` builds, registries). Drift as the failure mode; a
+checkable invariant as the cure.
+
+**Purpose:** the foundational hygiene rule. Placed first because every subsequent
+chapter presumes you know *where* a piece of context canonically lives.

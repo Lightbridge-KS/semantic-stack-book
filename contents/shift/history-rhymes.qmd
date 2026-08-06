@@ -1,0 +1,15 @@
+# History Rhymes
+
+::: {.callout-note appearance="simple"}
+Draft stub — outline settled 2026-08-07; prose not yet written.
+:::
+
+**Covers:** The lineage of the shift — from humans writing code that becomes binary,
+through successive re-locations of human effort (assembly → high-level languages →
+frameworks → Software 1.0/2.0/3.0), to the present: human and agent co-producing
+artifacts. Prior art credited: Karpathy's Software 3.0 framing, Ousterhout's design
+philosophy.
+
+**Purpose:** establish the book's method — every era's "revolution" preserved the
+old principles under new names. The reader should finish expecting transposition,
+not replacement.
